@@ -11,6 +11,7 @@ import { href, pick, type Locale } from "@/lib/i18n";
 
 const L = {
   de: { close: "Schließen", allerg: "Allergene & Zusatzstoffe", reserve: "Tisch reservieren", spice: "Schärfe", pieces: "Stk.", unknown: "Code ohne Erklärung in der gedruckten Karte. Bitte fragen Sie uns." },
+  en: { close: "Close", allerg: "Allergens & additives", reserve: "Book a table", spice: "Spice level", pieces: "pcs", unknown: "Code not explained in the printed menu. Please ask us." },
   vi: { close: "Đóng", allerg: "Dị ứng & phụ gia", reserve: "Đặt bàn", spice: "Độ cay", pieces: "miếng", unknown: "Mã chưa có chú giải trên thực đơn in. Vui lòng hỏi nhà hàng." },
 } as const;
 const SPICE: Record<string, string> = { mild: "🌶", medium: "🌶🌶", hot: "🌶🌶🌶" };
@@ -34,7 +35,7 @@ export function DishDialog({ item, src, locale, onClose }: { item: MenuItem; src
         <button type="button" className="n2-dd-x" onClick={close} aria-label={l.close}>×</button>
         {src && <div className="n2-dd-img"><Image src={src} alt={itemName(item, locale)} fill sizes="(max-width: 860px) 92vw, 520px" /></div>}
         <div className="n2-dd-body">
-          <p className="n2-dd-nr">Nr. {item.nr}{item.pieces ? ` · ${item.pieces} ${l.pieces}` : ""}</p>
+          <p className="n2-dd-nr">{locale === "en" ? "No." : "Nr."} {item.nr}{item.pieces ? ` · ${item.pieces} ${l.pieces}` : ""}</p>
           <h3>{itemName(item, locale)}</h3>
           {sub?.note && <p className="n2-dd-desc">{pick(sub.note, locale)}</p>}
           {desc && <p className="n2-dd-desc">{desc}</p>}
@@ -48,7 +49,7 @@ export function DishDialog({ item, src, locale, onClose }: { item: MenuItem; src
           <div className="n2-dd-act">
             <Link href={href("/reservierung", locale)} className="n2-fbtn">{l.reserve}</Link>
           </div>
-          <p className="n2-dd-note">{MENU_DISCLAIMER.de}</p>
+          <p className="n2-dd-note">{MENU_DISCLAIMER[locale === "en" ? "en" : "de"]}</p>
         </div>
       </div>
     </dialog>

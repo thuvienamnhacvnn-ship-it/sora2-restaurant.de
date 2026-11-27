@@ -25,7 +25,7 @@ const Chevron = () => (
 
 export function HomeHero2({ locale }: { locale: Locale }) {
   const t = tx(locale);
-  const [l1, l2] = locale === "vi" ? ["Nhật gặp", "Việt."] : ["Japan trifft", "Vietnam."];
+  const [l1, l2] = locale === "vi" ? ["Nhật gặp", "Việt."] : locale === "en" ? ["Japan meets", "Vietnam."] : ["Japan trifft", "Vietnam."];
   return (
     <section className="n2h">
       <div className="n2h-stage">

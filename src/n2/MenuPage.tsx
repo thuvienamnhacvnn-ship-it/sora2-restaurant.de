@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { categories, displayPrice, itemDescription, itemName, menuItems, type MenuItem } from "@/data/menu";
 import { dishImage, groupImage } from "@/data/menu-images";
-import { pick, type Locale } from "@/lib/i18n";
+import { pick, type Locale, tm } from "@/lib/i18n";
 import { tx } from "./text";
 import { DishDialog } from "./DishDialog";
 
@@ -18,8 +18,8 @@ function MenuEntries({ items, groupPieces, locale, onOpen }: { items: MenuItem[]
         const name = itemName(item, locale);
         const desc = itemDescription(item, locale);
         const price = displayPrice(item, locale);
-        const sizes = item.sizes?.map(size => size.label).join(" / ")
-          ?? (item.pieces && !groupPieces ? `${item.pieces} ${locale === "vi" ? "miếng" : "Stk."}` : "");
+        const sizes = item.sizes?.map(size => tm(size.label, locale)).join(" / ")
+          ?? (item.pieces && !groupPieces ? `${item.pieces} ${locale === "vi" ? "miếng" : locale === "en" ? "pcs" : "Stk."}` : "");
         return (
           <li key={item.id} className={src ? "n2-card" : "n2-menu-entry"}>
             <button type="button" className="n2-card-hit" onClick={() => onOpen(item)} aria-label={`${item.nr} · ${name}`} />
@@ -35,7 +35,7 @@ function MenuEntries({ items, groupPieces, locale, onOpen }: { items: MenuItem[]
                 {desc && <p className="n2-menu-desc">{desc}</p>}
                 {sizes && <p className="n2-menu-size">{sizes}</p>}
               </div>
-              {!price.onRequest && <b className="n2-menu-price">{price.from ? (locale === "vi" ? "từ " : "ab ") : ""}{price.text}</b>}
+              {!price.onRequest && <b className="n2-menu-price">{price.from ? (locale === "vi" ? "từ " : locale === "en" ? "from " : "ab ") : ""}{price.text}</b>}
             </div>
           </li>
         );
@@ -68,7 +68,7 @@ export function MenuPage({ locale }: { locale: Locale }) {
     });
   }, [cat, locale, q, subcategoryName]);
   const visible = list.slice(0, shown);
-  const pieces = locale === "vi" ? "miếng" : "Stk.";
+  const pieces = locale === "vi" ? "miếng" : locale === "en" ? "pcs" : "Stk.";
 
   return (
     <section className="n2-menu">
@@ -118,7 +118,7 @@ export function MenuPage({ locale }: { locale: Locale }) {
                 const fullGroup = menuItems.filter(item => item.category === category.id && item.subcategory === sub.name.de);
                 const volumes = [...new Set(fullGroup.flatMap(item => item.sizes?.map(size => size.label) ?? []))];
                 const note = sub.note && pick(sub.note, locale);
-                const info = [sub.pieces && `${sub.pieces} ${pieces}`, ...volumes.filter(volume => !note?.includes(volume))].filter(Boolean).join(" / ");
+                const info = [sub.pieces && `${sub.pieces} ${pieces}`, ...volumes.map(v => tm(v, locale)).filter(volume => !note?.includes(volume))].filter(Boolean).join(" / ");
                 const Heading = hasSubgroups ? "h3" : "h2";
                 return (
                   <div className="n2-menu-group" key={sub.id}>

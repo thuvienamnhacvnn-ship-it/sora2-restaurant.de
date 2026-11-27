@@ -57,7 +57,7 @@
 
 /* hoa đào rơi (canvas toàn trang, cánh đào phai — chuyển từ web Rạng Đông); trang con mờ hơn */
 .petals { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
-body:not(:has(.n2h)) .petals { opacity: .4; }
+body:not(:has(.n2h)) .petals { opacity: 1; }
 .n2m-video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000; }
 
 /* chữ SoRa Restaurant mạ vàng gắn trên tường, ngay trên màn hình (không hiện trên mobile: chỗ đó là cụm nút) */

@@ -137,3 +137,9 @@
   .backMobile { display: none; }
   .backMobile + .detail { margin-top: 0; }
 }
+
+/* Mobile (Sếp 27/11): tiêu đề + dải nút mục KHÔNG còn nằm đè lên ảnh banner thấp — xếp nối tiếp bên dưới banner. */
+@media (max-width: 860px) {
+  .bannerTitle { position: static; padding: 16px var(--page-pad) 0; }
+  .bannerNav { position: static; padding: 12px var(--page-pad) 0; }
+}

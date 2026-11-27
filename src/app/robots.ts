@@ -10,7 +10,13 @@ const CONG_KHAI = process.env.SITE_PUBLIC === "1";
 
 export default function robots(): MetadataRoute.Robots {
   if (!CONG_KHAI) {
-    return { rules: { userAgent: "*", disallow: "/" } };
+    /* Bot tạo thẻ xem trước khi gửi link vẫn được đọc; máy tìm kiếm thì chặn. */
+    return {
+      rules: [
+        { userAgent: ["facebookexternalhit", "Facebot", "Twitterbot", "WhatsApp", "TelegramBot", "LinkedInBot", "Slackbot-LinkExpanding", "Discordbot"], allow: "/" },
+        { userAgent: "*", disallow: "/" },
+      ],
+    };
   }
   return {
     rules: { userAgent: "*", allow: "/" },

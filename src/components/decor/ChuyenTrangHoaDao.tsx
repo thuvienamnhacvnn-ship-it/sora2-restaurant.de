@@ -106,7 +106,7 @@ function laChuyenTrang(a: HTMLAnchorElement, e: MouseEvent): boolean {
   if (a.hasAttribute("download") || a.dataset.noTransition !== undefined) return false;
   const url = new URL(a.href, window.location.href);
   if (url.origin !== window.location.origin) return false;
-  if (!/^\/(de|vi)(\/|$)/.test(url.pathname)) return false;
+  if (!/^\/(de|en|vi)(\/|$)/.test(url.pathname)) return false;
   // Cùng trang: bộ lọc `?kategorie=`, neo `#…` — không phải chuyển trang.
   if (url.pathname === window.location.pathname) return false;
   return true;

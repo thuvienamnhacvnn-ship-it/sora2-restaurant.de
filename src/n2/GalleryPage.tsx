@@ -5,6 +5,7 @@
  * Ảnh thật có sẵn trong public/ (anh, dishes, hero, video). Lọc khác "Alle" -> lưới đều các ảnh khớp nhãn.
  */
 import Image from "next/image";
+import { tm } from "@/lib/i18n";
 import { useState } from "react";
 import { video } from "@/data/gallery";
 import type { Locale } from "@/lib/i18n";
@@ -16,6 +17,7 @@ type Tile = { src: string; alt: string; tags: Tag[] };
 
 const FILTERS = {
   de: { food: "Speisen", restaurant: "Restaurant", bar: "Getränke", events: "Events" },
+  en: { food: "Food", restaurant: "Restaurant", bar: "Drinks", events: "Events" },
   vi: { food: "Món ăn", restaurant: "Nhà hàng", bar: "Đồ uống", events: "Sự kiện" },
 } as const;
 
@@ -53,7 +55,8 @@ const EXTRA: Tile[] = [
 
 const WEIGHTS = { c1: [243, 157, 148], c2: [243, 157, 148], c4: [238, 156, 156] };
 
-function Cell({ tile, grow, sizes, m, onOpen }: { tile: Tile; grow?: number; sizes: string; m?: string; onOpen: (src: string) => void }) {
+function Cell({ tile: raw, grow, sizes, m, onOpen, locale }: { locale: Locale; tile: Tile; grow?: number; sizes: string; m?: string; onOpen: (src: string) => void }) {
+  const tile = { ...raw, alt: tm(raw.alt, locale) };
   return (
     <figure className="n2b-tile n2b-click" data-m={m} style={grow ? { flexGrow: grow } : undefined}>
       <button type="button" className="n2b-hit" onClick={() => onOpen(tile.src)} aria-label={tile.alt} />
@@ -72,6 +75,7 @@ export function GalleryPage({ locale }: { locale: Locale }) {
   const all = [...COL1, ...COL2, COL3_TOP, ...COL4, ...EXTRA];
   const shown = all.filter((x) => x.tags.includes(flt as Tag));
   const lbList = flt === "all" ? all : shown;
+  const lbItems = (list: Tile[]) => list.map((x) => ({ ...x, alt: tm(x.alt, locale) }));
   const openAt = (src: string) => setLb(Math.max(0, lbList.findIndex((x) => x.src === src)));
 
   const videoCell = (
@@ -79,8 +83,8 @@ export function GalleryPage({ locale }: { locale: Locale }) {
       {playing ? (
         <video src={video.src} poster={video.poster} controls autoPlay playsInline />
       ) : (
-        <button type="button" onClick={() => setPlaying(true)} aria-label={video.alt}>
-          <Image src={video.poster} alt={video.alt} fill sizes="(max-width: 860px) 100vw, 40vw" />
+        <button type="button" onClick={() => setPlaying(true)} aria-label={tm(video.alt, locale)}>
+          <Image src={video.poster} alt={tm(video.alt, locale)} fill sizes="(max-width: 860px) 100vw, 40vw" />
           <span aria-hidden="true" className="n2b-play"><i /></span>
         </button>
       )}
@@ -97,20 +101,20 @@ export function GalleryPage({ locale }: { locale: Locale }) {
       </div>
       {flt === "all" ? (
         <div className="n2b-mosaic">
-          <div className="n2b-col n2b-col--1">{COL1.map((x, i) => <Cell onOpen={openAt} key={x.src} tile={x} m={["1","5","x"][i]} grow={WEIGHTS.c1[i]} sizes="(max-width: 860px) 50vw, 20vw" />)}</div>
-          <div className="n2b-col n2b-col--2">{COL2.map((x, i) => <Cell onOpen={openAt} key={x.src} tile={x} m={["2","x","x"][i]} grow={WEIGHTS.c2[i]} sizes="(max-width: 860px) 50vw, 20vw" />)}</div>
+          <div className="n2b-col n2b-col--1">{COL1.map((x, i) => <Cell locale={locale} onOpen={openAt} key={x.src} tile={x} m={["1","5","x"][i]} grow={WEIGHTS.c1[i]} sizes="(max-width: 860px) 50vw, 20vw" />)}</div>
+          <div className="n2b-col n2b-col--2">{COL2.map((x, i) => <Cell locale={locale} onOpen={openAt} key={x.src} tile={x} m={["2","x","x"][i]} grow={WEIGHTS.c2[i]} sizes="(max-width: 860px) 50vw, 20vw" />)}</div>
           <div className="n2b-col n2b-col--3">
-            <Cell onOpen={openAt} tile={COL3_TOP} m="3" grow={272} sizes="(max-width: 860px) 100vw, 40vw" />
+            <Cell locale={locale} onOpen={openAt} tile={COL3_TOP} m="3" grow={272} sizes="(max-width: 860px) 100vw, 40vw" />
             {videoCell}
           </div>
-          <div className="n2b-col n2b-col--4">{COL4.map((x, i) => <Cell onOpen={openAt} key={x.src} tile={x} m={["4","6","x"][i]} grow={WEIGHTS.c4[i]} sizes="(max-width: 860px) 50vw, 20vw" />)}</div>
+          <div className="n2b-col n2b-col--4">{COL4.map((x, i) => <Cell locale={locale} onOpen={openAt} key={x.src} tile={x} m={["4","6","x"][i]} grow={WEIGHTS.c4[i]} sizes="(max-width: 860px) 50vw, 20vw" />)}</div>
         </div>
       ) : (
         <div className="n2b-grid">
-          {shown.map((x) => <Cell onOpen={openAt} key={x.src} tile={x} sizes="(max-width: 860px) 50vw, 25vw" />)}
+          {shown.map((x) => <Cell locale={locale} onOpen={openAt} key={x.src} tile={x} sizes="(max-width: 860px) 50vw, 25vw" />)}
         </div>
       )}
-      {lb !== null && <Lightbox items={lbList} index={lb} onIndex={setLb} onClose={() => setLb(null)} />}
+      {lb !== null && <Lightbox items={lbItems(lbList)} index={lb} onIndex={setLb} onClose={() => setLb(null)} />}
     </section>
   );
 }

@@ -9,11 +9,12 @@ import { SidebarSocial } from "@/components/shell/SidebarSocial";
 import { restaurant, telHref } from "@/data/restaurant";
 import { href, type Locale } from "@/lib/i18n";
 import { N2Nav } from "./Nav";
-import { MobileActions, OpenBadge } from "./ShellExtras";
+import { MobileApp, OpenBadge } from "./ShellExtras";
 import { NAV_ITEMS, tx } from "./text";
 
 const F = {
   de: { book: "Tisch reservieren", order: "Speisen bestellen", route: "Route & Karte", call: "Anrufen", nav: "Entdecken", visit: "Besuchen Sie uns" },
+  en: { book: "Book a table", order: "Order food", route: "Directions & map", call: "Call us", nav: "Explore", visit: "Visit us" },
   vi: { book: "Đặt bàn", order: "Đặt món", route: "Chỉ đường", call: "Gọi ngay", nav: "Khám phá", visit: "Ghé thăm chúng tôi" },
 } as const;
 
@@ -30,6 +31,7 @@ export function N2Shell({ locale, children }: { locale: Locale; children: ReactN
       <N2Nav locale={locale} />
       <CartProvider locale={locale}>
         <main id="inhalt" className="n2-main">{children}</main>
+        <MobileApp locale={locale} tel={phone ? telHref(phone) : null} route={route} />
       </CartProvider>
       <footer className="n2-foot">
         <div className="n2-foot-in">
@@ -60,7 +62,7 @@ export function N2Shell({ locale, children }: { locale: Locale; children: ReactN
                 <span>{a.street}</span>
                 <span>{a.postalCode} {a.city}</span>
                 {restaurant.phones.map((p) => (<a key={p.e164} href={telHref(p)}>{p.number}</a>))}
-                <span className="n2-foot-hours">{restaurant.openingHours.text[locale]}</span>
+                <span className="n2-foot-hours">{locale === "en" && hrs ? `Mon – Sun: ${hrs.open} – ${hrs.close}` : restaurant.openingHours.text[locale === "vi" ? "vi" : "de"]}</span>
                 {hrs && <OpenBadge locale={locale} open={hrs.open} close={hrs.close} />}
               </address>
             </div>
@@ -68,7 +70,7 @@ export function N2Shell({ locale, children }: { locale: Locale; children: ReactN
               <a href={route} target="_blank" rel="noopener noreferrer" className="n2-foot-map" aria-label={f.route}>
                 {mapImage && <Image src={mapImage} alt="" fill sizes="300px" />}
                 <span className="n2-foot-pin" aria-hidden="true" />
-                <span className="n2-foot-map-caption">{mapImage ? "© OpenStreetMap-Mitwirkende" : a.street}</span>
+                <span className="n2-foot-map-caption">{mapImage ? (locale === "en" ? "© OpenStreetMap contributors" : "© OpenStreetMap-Mitwirkende") : a.street}</span>
               </a>
             </div>
           </div>
@@ -81,7 +83,6 @@ export function N2Shell({ locale, children }: { locale: Locale; children: ReactN
           </div>
         </div>
       </footer>
-      <MobileActions locale={locale} reserveHref={href("/reservierung", locale)} tel={phone ? telHref(phone) : null} route={route} />
     </div>
   );
 }

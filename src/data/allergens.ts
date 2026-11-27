@@ -58,15 +58,23 @@ export function allergenEntry(code: string): AllergenEntry | undefined {
   return BY_CODE.get(code);
 }
 
+/** Tên tiếng Anh (danh mục dị ứng EU + phụ gia như in trên thực đơn). */
+const EN: Record<string, string> = {
+  A: "Cereals containing gluten", A1: "Wheat", A2: "Barley", B: "Crustaceans", C: "Eggs", D: "Fish", E: "Peanuts", F: "Soybeans", G: "Milk",
+  H: "Tree nuts", I: "Celery", J: "Mustard", K: "Sesame seeds", L: "Sulphur dioxide and sulphites", M: "Lupin", N: "Molluscs",
+  "1": "Colouring", "2": "Preservative", "3": "Sweetener", "4": "Contains caffeine", "5": "Acidifier", "6": "Stabiliser", "7": "Antioxidant",
+  "8": "Contains quinine", "9": "Taurine", "10": "Flavour enhancer", "11": "Contains a source of phenylalanine",
+};
+
 /** Giải nghĩa một mảng mã; mã lạ (nếu có) vẫn giữ lại, không nuốt mất. */
 export function explainAllergens(
   codes: string[],
-  locale: "de" | "vi"
+  locale: "de" | "en" | "vi"
 ): { code: string; text: string; kind: AllergenKind | "unknown" }[] {
   return codes.map((code) => {
     const hit = BY_CODE.get(code);
     if (!hit) return { code, text: "", kind: "unknown" as const };
-    return { code, text: locale === "vi" ? hit.vi : hit.de, kind: hit.kind };
+    return { code, text: locale === "vi" ? hit.vi : locale === "en" ? (EN[code] ?? hit.de) : hit.de, kind: hit.kind };
   });
 }
 

@@ -27,6 +27,18 @@ const L = {
     q1: "Japan trifft", q2: "Vietnam.",
     d1: "Kulinarische Begegnung", d2: "zweier Kulturen.",
   },
+  en: {
+    title: "Book a table",
+    time: "Time", guests: "Number of guests", range: "1 – 12 guests",
+    name: "Your name *", phone: "Phone number *", mail: "Email address",
+    note: "Notes (e.g. birthday, allergies, special requests)",
+    submit: "Request reservation",
+    hint: "Confirmation by phone",
+    done: "Your request is ready. Please confirm the table with a short phone call:",
+    sum: "Your reservation", pers: "guests", call: "Call now", cal: "Add to calendar", wa: "Send via WhatsApp", event: "SoRa table reservation",
+    q1: "Japan meets", q2: "Vietnam.",
+    d1: "A culinary encounter", d2: "of two cultures.",
+  },
   vi: {
     title: "Đặt bàn",
     time: "Giờ", guests: "Số khách", range: "1 – 12 khách",
@@ -50,7 +62,7 @@ export function ReservationPage({ locale }: { locale: Locale }) {
   const l = L[locale];
   const days = useMemo(() => {
     const out: { iso: string; wd: string; dm: string }[] = [];
-    const fmtW = new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "de-DE", { weekday: "short" });
+    const fmtW = new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : locale === "en" ? "en-GB" : "de-DE", { weekday: "short" });
     const base = new Date();
     for (let i = 0; i < 7; i++) {
       const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);

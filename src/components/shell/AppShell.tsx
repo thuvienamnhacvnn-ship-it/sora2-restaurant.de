@@ -9,7 +9,7 @@ import { MobileNav } from "./MobileAppNav";
 import { MasterChefProvider } from "@/components/chef/MasterChef";
 import { CHU_NHAN, coChuNetCo } from "@/components/chu/ChuCo";
 import { NAV, type NavKey } from "@/data/site";
-import { getT, href, type Locale } from "@/lib/i18n";
+import { bl, getT, href, type Locale } from "@/lib/i18n";
 
 export function AppShell({
   locale,
@@ -41,7 +41,7 @@ export function AppShell({
       // nhưng thế là dựa vào dữ liệu chứ không dựa vào hợp đồng — thêm một
       // nhãn chỉ có tiếng Đức là vỡ. Theo đúng luật đã khai.
       const muc = CHU_NHAN[n.key];
-      return [n.key, (muc[locale] ?? muc.de).chu];
+      return [n.key, (muc[bl(locale)] ?? muc.de).chu];
     })
   ) as Record<NavKey, string>;
 

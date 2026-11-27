@@ -9,11 +9,11 @@ import Link from "next/link";
 import { href, type Locale } from "@/lib/i18n";
 import { tx } from "./text";
 
-const STORY: { de: string; vi: string } = { de: "", vi: "" };
-const QUOTE: { de: string; vi: string } = { de: "", vi: "" };
-const HEAD = { de: ["Zwei kulinarische Kulturen.", "Eine gemeinsame Leidenschaft."], vi: ["Hai nền ẩm thực.", "Một niềm đam mê chung."] } as const;
-const PILLARS = { de: ["Frische", "Handwerk", "Gastfreundschaft"], vi: ["Tươi ngon", "Thủ công", "Hiếu khách"] } as const;
-const LABEL = { de: "Unsere Geschichte", vi: "Câu chuyện của chúng tôi" } as const;
+const STORY: Record<Locale, string> = { de: "", en: "", vi: "" };
+const QUOTE: Record<Locale, string> = { de: "", en: "", vi: "" };
+const HEAD = { de: ["Zwei kulinarische Kulturen.", "Eine gemeinsame Leidenschaft."], en: ["Two culinary cultures.", "One shared passion."], vi: ["Hai nền ẩm thực.", "Một niềm đam mê chung."] } as const;
+const PILLARS = { de: ["Frische", "Handwerk", "Gastfreundschaft"], en: ["Freshness", "Craft", "Hospitality"], vi: ["Tươi ngon", "Thủ công", "Hiếu khách"] } as const;
+const LABEL = { de: "Unsere Geschichte", en: "Our story", vi: "Câu chuyện của chúng tôi" } as const;
 
 export function AboutPage({ locale }: { locale: Locale }) {
   const t = tx(locale);

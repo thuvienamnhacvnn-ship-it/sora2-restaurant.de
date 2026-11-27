@@ -246,6 +246,6 @@ export function DesktopSidebar({
 
 /** Đổi tiền tố ngôn ngữ nhưng giữ nguyên trang đang xem. */
 function switchLocale(pathname: string, next: Locale): string {
-  const rest = pathname.replace(/^\/(de|vi)(?=\/|$)/, "");
+  const rest = pathname.replace(/^\/(de|en|vi)(?=\/|$)/, "");
   return `/${next}${rest}`;
 }

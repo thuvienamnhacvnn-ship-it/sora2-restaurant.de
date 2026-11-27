@@ -82,7 +82,7 @@
 
 /* --- tiêu đề trang con (mẫu 2-6: ảnh trần đèn đỏ, hoa đào góc phải, crumb + tiêu đề serif + chỉ vàng) --- */
 .n2-banner { position: relative; isolation: isolate; overflow: hidden; border-bottom: 1px solid rgba(216,173,88,.3); height: 16vw; min-height: 215px; padding: 98px 0 0; background: #0b0907; }
-.n2-banner-img { inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover; object-position: 50% 30%; z-index: -2; filter: brightness(.88) saturate(.98); -webkit-mask-image: none; mask-image: none; }
+.n2-banner-img { inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover; object-position: 50% 30%; z-index: -2; filter: none; -webkit-mask-image: none; mask-image: none; }
 .n2-banner .n2-wrap { width: calc(100% - 13.8vw); }
 .n2-crumb { margin: 0; font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; color: #ecdfc6; }
 .n2-crumb i { margin: 0 7px; font-style: normal; color: var(--n2-gold); }
@@ -215,14 +215,15 @@
 .n2-empty button:hover { border-color: var(--n2-gold-hi); color: var(--n2-gold-hi); }
 
 /* banner: nền tối bên trái cho chữ (giống mẫu), dải đèn + hoa đào bên phải */
-.n2-banner::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(8,6,5,.93) 0%, rgba(8,6,5,.78) 26%, rgba(8,6,5,.25) 52%, rgba(8,6,5,0) 68%); }
-@media (max-width: 860px) { .n2-banner::after { background: linear-gradient(90deg, rgba(8,6,5,.9) 0%, rgba(8,6,5,.6) 40%, rgba(8,6,5,0) 78%); } }
+.n2-banner::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 36% 70% at 19% 76%, rgba(8,6,5,.86) 0%, rgba(8,6,5,.7) 50%, rgba(8,6,5,0) 100%); }
+.n2-banner .n2-crumb, .n2-banner .n2-title, .n2-banner .n2-banner-note { text-shadow: 0 1px 3px rgba(0,0,0,.95), 0 2px 10px rgba(0,0,0,.8); }
+@media (max-width: 860px) { .n2-banner::after { background: radial-gradient(ellipse 80% 55% at 22% 80%, rgba(8,6,5,.86) 0%, rgba(8,6,5,.62) 55%, rgba(8,6,5,0) 100%); } }
 
 /* banner: ảnh riêng cho desktop và mobile (mobile = hành lang + dải đèn + hoa đào góc phải như m2..m6) */
 .n2-banner-img--m { display: none; }
 @media (max-width: 860px) {
   .n2-banner-img--d { display: none; }
-  .n2-banner-img--m { display: block; object-fit: cover; object-position: 60% 40%; filter: brightness(.85) saturate(.98); }
+  .n2-banner-img--m { display: block; object-fit: cover; object-position: 60% 40%; filter: none; }
 }
 
 /* trình chạy ảnh món (Unsere Küche) */

@@ -16,7 +16,7 @@ export function MobileFooter({ locale }: { locale: Locale }) {
   return (
     <footer className={s.footer} data-mobile-footer>
       <details className={s.footerDetails}>
-        <summary><span><strong>SoRa</strong><small>{locale === "vi" ? "Địa chỉ · giờ mở cửa · liên hệ" : "Adresse · Öffnungszeiten · Kontakt"}</small></span><Icon name="chevron-down" size={19} /></summary>
+        <summary><span><strong>SoRa</strong><small>{locale === "vi" ? "Địa chỉ · giờ mở cửa · liên hệ" : locale === "en" ? "Address · opening hours · contact" : "Adresse · Öffnungszeiten · Kontakt"}</small></span><Icon name="chevron-down" size={19} /></summary>
         <div className={s.footerInfo}>
       <address className="space-y-0.5 text-[14px] not-italic text-muted">
         {addressLines().map((line) => (

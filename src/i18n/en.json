@@ -1,0 +1,105 @@
+{
+  "nav": {
+    "home": "Home",
+    "menu": "Menu",
+    "reservation": "Reservations",
+    "gallery": "Gallery",
+    "about": "About us",
+    "contact": "Contact",
+    "imprint": "Legal notice",
+    "privacy": "Privacy policy",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mobileMore": "More",
+    "mainNav": "Main navigation",
+    "skipToContent": "Skip to content",
+    "language": "Language"
+  },
+  "common": {
+    "more": "Learn more",
+    "close": "Close",
+    "back": "Back",
+    "from": "from",
+    "dishes": "dishes",
+    "loading": "Loading menu …",
+    "empty": "No dishes found.",
+    "phone": "Phone",
+    "mobile": "Mobile",
+    "landline": "Landline",
+    "callUs": "Call us",
+    "discover": "Discover"
+  },
+  "chef": {
+    "eyebrow": "MASTER CHEF ASSISTANT",
+    "title": "Master Chef Assistant",
+    "question": "What would you like to enjoy today?",
+    "inputPlaceholder": "Tell me what you feel like …",
+    "send": "Send",
+    "cta": {
+      "home": "Ask now",
+      "menu": "Get a recommendation",
+      "reservation": "Get advice",
+      "gallery": "Discover the gallery",
+      "about": "Ask now",
+      "contact": "Get in touch"
+    }
+  },
+  "home": {
+    "ctaPrimary": "Book a table",
+    "ctaSecondary": "Discover the menu"
+  },
+  "menu": {
+    "searchPlaceholder": "Search dishes …",
+    "searchLabel": "Search dishes",
+    "all": "All",
+    "categories": "Categories",
+    "allDishes": "Show all dishes",
+    "allergens": "Allergens",
+    "variants": "Variants",
+    "additives": "Additives",
+    "sizes": "Sizes",
+    "pieces": "pcs",
+    "priceOnRequest": "Price on request",
+    "clearSearch": "Clear search",
+    "resetFilters": "Reset filters",
+    "allGroups": "All groups",
+    "popularTitle": "Popular dishes"
+  },
+  "gallery": {
+    "filters": {
+      "all": "All",
+      "restaurant": "Restaurant",
+      "bar": "Bar",
+      "food": "Food",
+      "details": "Details",
+      "video": "Video"
+    },
+    "filterLabel": "Filter gallery",
+    "play": "Play video",
+    "zoom": "Enlarge image",
+    "prev": "Previous image",
+    "next": "Next image"
+  },
+  "about": {
+    "philosophy": "OUR PHILOSOPHY",
+    "freshness": "FRESHNESS & QUALITY",
+    "craft": "CRAFTSMANSHIP",
+    "ambience": "OUR AMBIENCE",
+    "whyTitle": "Why SoRa?"
+  },
+  "contact": {
+    "eyebrow": "WE LOOK FORWARD TO SEEING YOU",
+    "address": "OUR ADDRESS",
+    "hours": "OPENING HOURS",
+    "phone": "PHONE",
+    "email": "EMAIL",
+    "route": "Get directions",
+    "map": "Map",
+    "whatsappCta": "Write to us on WhatsApp"
+  },
+  "legal": {
+    "imprintTitle": "Legal notice",
+    "privacyTitle": "Privacy policy",
+    "pending": "We do not have the legally required information yet."
+  }
+}

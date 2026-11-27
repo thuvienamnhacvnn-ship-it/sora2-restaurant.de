@@ -7,11 +7,18 @@ export type RestaurantOffer = {
 };
 export const restaurantOffers = raw.offers as RestaurantOffer[];
 export const newDishes = raw.newDishIds.map(id => menuItems.find(m => m.id === id && m.available)).filter(m => m !== undefined);
-export function offerTiming(offer: RestaurantOffer) {
-  if (!offer.startsOn) return { label: `${offer.durationDays} Tage ab Aktionsbeginn`, state: "scheduled" as const, daysLeft: null };
+const OFFER_EN: Record<string, Pick<RestaurantOffer, "title" | "label" | "summary">> = {
+  eroeffnung: { title: "A new favourite place. 10 % for you.", label: "Grand opening", summary: "Celebrate our opening with us and enjoy a 10 % opening discount." },
+  "sushi-geschenk": { title: "More sushi. A gift from us.", label: "Sushi & Friends", summary: "With a sushi order over €100 we give you a dish worth €15." },
+};
+export const localizeOffer = (offer: RestaurantOffer, locale: string): RestaurantOffer =>
+  locale === "en" ? { ...offer, ...OFFER_EN[offer.id] } : offer;
+
+export function offerTiming(offer: RestaurantOffer, locale = "de") {
+  if (!offer.startsOn) return { label: locale === "en" ? `${offer.durationDays} days from the start of the offer` : `${offer.durationDays} Tage ab Aktionsbeginn`, state: "scheduled" as const, daysLeft: null };
   const start = Date.parse(`${offer.startsOn}T00:00:00Z`);
   const end = start + offer.durationDays * 86400000;
-  const date = (time: number) => new Intl.DateTimeFormat("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" }).format(time);
+  const date = (time: number) => new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "de-DE", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" }).format(time);
   const parts = new Intl.DateTimeFormat("en-CA", {year:"numeric",month:"2-digit",day:"2-digit",timeZone:"Europe/Berlin"}).formatToParts(new Date());
   const part = (type:string) => parts.find(p=>p.type===type)?.value;
   const now = Date.parse(`${part('year')}-${part('month')}-${part('day')}T00:00:00Z`);

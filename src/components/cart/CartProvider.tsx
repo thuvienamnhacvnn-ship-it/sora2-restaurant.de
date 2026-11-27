@@ -6,6 +6,7 @@ import { menuItems, itemName, formatPrice, type MenuItem } from "@/data/menu";
 import { restaurant, telHref } from "@/data/restaurant";
 import { href, type Locale } from "@/lib/i18n";
 import { Icon } from "@/components/ui/Icon";
+import { cartText } from "./text";
 import { purchaseOptions } from "./pricing";
 import s from "./cart.module.css";
 
@@ -75,6 +76,7 @@ export function CartProvider({ children, locale }: { children: ReactNode; locale
   const target = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const [notice, setNotice] = useState("");
+  const c = cartText(locale);
   const details = lines.flatMap(line => {
     const item = menuItems.find(m => m.id === line.itemId);
     const option = item && purchaseOptions(item, locale).find(o => o.key === line.optionKey);
@@ -104,7 +106,7 @@ export function CartProvider({ children, locale }: { children: ReactNode; locale
     if (!item.available || !purchaseOptions(item, locale).some(o => o.key === key)) return;
     const current = getSnapshot(), existing = current.find(l => l.itemId === item.id && l.optionKey === key);
     save(existing ? current.map(l => l === existing ? { ...l, quantity: Math.min(99, l.quantity + 1) } : l) : [...current, { itemId: item.id, optionKey: key, quantity: 1 }]);
-    setNotice(`${itemName(item, locale)} · im Warenkorb`);
+    setNotice(`${itemName(item, locale)} · ${c.added}`);
     requestAnimationFrame(() => fly(source));
   };
   const change = (line: Line, quantity: number) => save(getSnapshot().flatMap(l => l.itemId === line.itemId && l.optionKey === line.optionKey ? quantity > 0 ? [{ ...l, quantity: Math.min(99, quantity) }] : [] : [l]));
@@ -112,11 +114,11 @@ export function CartProvider({ children, locale }: { children: ReactNode; locale
   const openCart=()=>{setNotice("");dialog.current?.showModal();};
   return <Context.Provider value={{ add, count, open: openCart }}>
     {children}
-    {(pathname.includes("/speisekarte") || count > 0) && <button ref={target} data-cart-toggle className={s.toggle} aria-label={`Warenkorb · ${count} Artikel`} onClick={() => { setNotice(""); dialog.current?.showModal(); }}><Icon name="shopping-cart" size={24} /><span className={s.badge} data-cart-count>{count}</span></button>}
+    {(pathname.includes("/speisekarte") || count > 0) && <button ref={target} data-cart-toggle className={s.toggle} aria-label={`${c.cart} · ${count} ${c.items}`} onClick={() => { setNotice(""); dialog.current?.showModal(); }}><Icon name="shopping-cart" size={24} /><span className={s.badge} data-cart-count>{count}</span></button>}
     <span className={s.srOnly} role="status">{notice}</span>
     <dialog ref={dialog} data-cart-dialog className={s.dialog} aria-labelledby="sora-cart-title" {...{ closedby: "any" }} onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
-      <header className={s.header}><div><p>DEINE AUSWAHL</p><h2 id="sora-cart-title">Warenkorb</h2></div><button aria-label="Warenkorb schließen" onClick={() => dialog.current?.close()}><Icon name="x" /></button></header>
-      {details.length ? <><ul className={s.lines}>{details.map(l => <li key={`${l.itemId}:${l.optionKey}`} data-cart-line><div className={s.lineTitle}><strong>{itemName(l.item, locale)}</strong>{l.option.label && <small>{l.option.label}</small>}<small>{money(l.option.cents)} / Stück</small></div><div className={s.quantity}><button aria-label={`Weniger ${itemName(l.item, locale)}`} onClick={() => change(l, l.quantity - 1)}><Icon name="minus" size={16} /></button><span data-cart-quantity>{l.quantity}</span><button disabled={l.quantity >= 99} aria-label={`Mehr ${itemName(l.item, locale)}`} onClick={() => change(l, l.quantity + 1)}><Icon name="plus" size={16} /></button></div><strong>{money(l.quantity * l.option.cents)}</strong><button className={s.remove} aria-label={`${itemName(l.item, locale)} entfernen`} onClick={() => change(l, 0)}><Icon name="x" size={16} /></button></li>)}</ul><footer className={s.footer}><div className={s.total}><span>Gesamt</span><strong data-cart-total>{money(total)}</strong></div><p>Bitte Bestellung, Abholung und mögliche Aktionsrabatte telefonisch mit uns bestätigen.</p>{phone && <a className={s.checkout} href={telHref(phone)}><Icon name="phone" size={19} />Telefonisch bestellen<span>{phone.number}</span></a>}<button className={s.copy} onClick={async () => { try { await navigator.clipboard.writeText(details.map(l => `${l.quantity} × ${itemName(l.item, locale)}${l.option.label ? ` (${l.option.label})` : ""}: ${money(l.quantity * l.option.cents)}`).join("\n") + `\nGesamt: ${money(total)}`); setNotice("Bestellung kopiert"); } catch { setNotice("Kopieren nicht möglich. Bitte Auswahl telefonisch durchgeben."); } }}>Bestellung kopieren</button><p role="status">{notice}</p></footer></> : <div className={s.empty}><Icon name="shopping-cart" size={42} /><p>Dein Warenkorb ist noch leer.</p><Link href={href("/speisekarte", locale)} onClick={() => dialog.current?.close()}>Gerichte entdecken</Link></div>}
+      <header className={s.header}><div><p>{c.eyebrow}</p><h2 id="sora-cart-title">{c.title}</h2></div><button aria-label={c.close} onClick={() => dialog.current?.close()}><Icon name="x" /></button></header>
+      {details.length ? <><ul className={s.lines}>{details.map(l => <li key={`${l.itemId}:${l.optionKey}`} data-cart-line><div className={s.lineTitle}><strong>{itemName(l.item, locale)}</strong>{l.option.label && <small>{l.option.label}</small>}<small>{money(l.option.cents)} / {c.each}</small></div><div className={s.quantity}><button aria-label={`${c.less} ${itemName(l.item, locale)}`} onClick={() => change(l, l.quantity - 1)}><Icon name="minus" size={16} /></button><span data-cart-quantity>{l.quantity}</span><button disabled={l.quantity >= 99} aria-label={`${c.more} ${itemName(l.item, locale)}`} onClick={() => change(l, l.quantity + 1)}><Icon name="plus" size={16} /></button></div><strong>{money(l.quantity * l.option.cents)}</strong><button className={s.remove} aria-label={`${itemName(l.item, locale)} ${c.remove}`} onClick={() => change(l, 0)}><Icon name="x" size={16} /></button></li>)}</ul><footer className={s.footer}><div className={s.total}><span>{c.total}</span><strong data-cart-total>{money(total)}</strong></div><p>{c.confirm}</p>{phone && <a className={s.checkout} href={telHref(phone)}><Icon name="phone" size={19} />{c.phoneOrder}<span>{phone.number}</span></a>}<button className={s.copy} onClick={async () => { try { await navigator.clipboard.writeText(details.map(l => `${l.quantity} × ${itemName(l.item, locale)}${l.option.label ? ` (${l.option.label})` : ""}: ${money(l.quantity * l.option.cents)}`).join("\n") + `\n${c.total}: ${money(total)}`); setNotice(c.copied); } catch { setNotice(c.copyFail); } }}>{c.copy}</button><p role="status">{notice}</p></footer></> : <div className={s.empty}><Icon name="shopping-cart" size={42} /><p>{c.empty}</p><Link href={href("/speisekarte", locale)} onClick={() => dialog.current?.close()}>{locale === "en" ? "Discover our dishes" : "Gerichte entdecken"}</Link></div>}
     </dialog>
   </Context.Provider>;
 }

@@ -12,7 +12,7 @@ export function HomeSections({ locale }: { locale: Locale }) {
     const src = dishImage(m.id);
     if (!src) return [];
     const p = displayPrice(m, locale);
-    return [{ id: m.id, name: itemName(m, locale), price: p.onRequest ? "" : `${p.from ? (locale === "vi" ? "từ " : "ab ") : ""}${p.text}`, src }];
+    return [{ id: m.id, name: itemName(m, locale), price: p.onRequest ? "" : `${p.from ? (locale === "vi" ? "từ " : locale === "en" ? "from " : "ab ") : ""}${p.text}`, src }];
   });
   return (
     <section className="n2-kitchen n2-kitchen--film">

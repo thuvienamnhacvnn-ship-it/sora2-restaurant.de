@@ -164,7 +164,7 @@ export function MobileNav({
                 <span key={code} className="flex items-center gap-3">
                   {i > 0 && <span className="text-gold/40">|</span>}
                   <Link
-                    href={`/${code}${pathname.replace(/^\/(de|vi)(?=\/|$)/, "")}`}
+                    href={`/${code}${pathname.replace(/^\/(de|en|vi)(?=\/|$)/, "")}`}
                     hrefLang={code}
                     onClick={closeSheet}
                     className={code === locale ? "text-gold-bright" : "text-muted"}

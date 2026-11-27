@@ -61,6 +61,6 @@ export function TopNavPill({
 }
 
 function switchLocale(pathname: string, next: Locale): string {
-  const rest = pathname.replace(/^\/(de|vi)(?=\/|$)/, "");
+  const rest = pathname.replace(/^\/(de|en|vi)(?=\/|$)/, "");
   return `/${next}${rest}`;
 }

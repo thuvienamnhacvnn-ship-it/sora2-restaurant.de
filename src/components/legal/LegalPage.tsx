@@ -15,7 +15,6 @@
 import type { ReactNode } from "react";
 import { SectionFrame } from "@/components/ui/SectionFrame";
 import { ChoSepAn } from "@/components/ui/ChoSep";
-import { MobileFooter } from "@/components/shell/MobileFooter";
 import { KhungThongBao } from "@/components/ui/KhungThongBao";
 import { addressLines, restaurant, telHref, phoneLabel } from "@/data/restaurant";
 import type { Locale } from "@/lib/i18n";
@@ -36,7 +35,7 @@ export function LegalPage({
 }) {
   return (
     <>
-      <SectionFrame className="!mt-10 md:!mt-14">
+      <SectionFrame className="n2-legal !mt-10 md:!mt-14">
         {/* `65ch` tính theo cỡ chữ thân 17px của chính khối này -> ~62–66 ký
             tự Đức mỗi dòng ở mọi khổ máy tính. */}
         <article className="max-w-[65ch] text-[17px] leading-[1.7] text-text">
@@ -93,7 +92,6 @@ export function LegalPage({
         </article>
       </SectionFrame>
 
-      <MobileFooter locale={locale} />
     </>
   );
 }

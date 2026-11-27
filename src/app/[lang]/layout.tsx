@@ -29,6 +29,7 @@ import "@/n2/n2.css";
 import "@/n2/n2-pages.css";
 import "@/n2/n2-hero.css";
 import "@/n2/n2-b.css";
+import "@/n2/n2-mobile.css";
 import { N2Shell } from "@/n2/Shell";
 import { ChuyenTrangSao } from "@/components/decor/ChuyenTrangSao";
 import Petals from "@/components/decor/Petals";
@@ -69,19 +70,32 @@ export async function generateMetadata({
   const { lang } = await params;
   const locale = isLocale(lang) ? lang : DEFAULT_LOCALE;
   const t = getT(locale);
+  /* Thẻ xem trước khi gửi link: tên quán, địa chỉ, số điện thoại. */
+  const { street, postalCode, city } = restaurant.address;
+  const phone = restaurant.phones[0]?.number;
+  const description = [`${street}, ${postalCode} ${city}`, phone && `Tel. ${phone}`, t("meta.homeDescription")]
+    .filter(Boolean)
+    .join(" · ");
   return {
     metadataBase: new URL(SITE_URL),
     title: {
-      default: `${t("brand.name")} — ${restaurant.address.city}`,
+      default: `SoRa Restaurant — ${city}`,
       template: `%s · ${t("brand.name")}`,
     },
-    description: t("meta.homeDescription"),
-    icons: { icon: "/icon.png", apple: "/logo/logo-512.png" },
+    description,
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "any" },
+        { url: "/icon-48.png", sizes: "48x48", type: "image/png" },
+        { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      ],
+      apple: "/apple-touch-icon.png",
+    },
     openGraph: {
       type: "website",
-      siteName: t("brand.name"),
+      siteName: "SoRa Restaurant",
       locale: locale === "de" ? "de_DE" : "vi_VN",
-      images: [{ url: "/logo/logo-512.png", width: 512, height: 512 }],
+      images: [{ url: "/og-sora2-v2.jpg", width: 1200, height: 630, type: "image/jpeg", alt: `SoRa Restaurant, ${street}, ${postalCode} ${city}` }],
     },
     alternates: {
       languages: Object.fromEntries(LOCALES.map((l) => [l, `/${l}`])),

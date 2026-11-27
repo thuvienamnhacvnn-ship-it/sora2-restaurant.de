@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import dishesData from "../../../data/hero-dishes.json";
-import type { Locale } from "@/lib/i18n";
+import { bl, type Locale } from "@/lib/i18n";
 import styles from "./home-dishes.module.css";
 
 const dishes = dishesData.dishes;
@@ -52,13 +52,13 @@ export function HeroDishes({ locale, mobile = false }: { locale: Locale; mobile?
         <span aria-hidden="true" className={styles.magicRing} />
         <span aria-hidden="true" className={styles.magicBeam} />
         <Image src={`/dishes/${plate.id}.webp`} alt={String()} aria-hidden={true} width={plate.width} height={plate.height} sizes="(max-width: 767px) 45vw, 28vw" unoptimized priority={step === 0} className={styles.plateShadow} style={{ "--plate-foot": `${plate.foot}%` } as React.CSSProperties} />
-        <Image src={`/dishes/${plate.id}.webp`} alt={plate[locale]} width={plate.width} height={plate.height} sizes="(max-width: 767px) 45vw, 28vw" unoptimized priority={step === 0} className={styles.dish} style={{ "--plate-foot": `${plate.foot}%` } as React.CSSProperties} />
+        <Image src={`/dishes/${plate.id}.webp`} alt={plate[bl(locale)]} width={plate.width} height={plate.height} sizes="(max-width: 767px) 45vw, 28vw" unoptimized priority={step === 0} className={styles.dish} style={{ "--plate-foot": `${plate.foot}%` } as React.CSSProperties} />
         {plate.nong && <span aria-hidden="true" className={styles.steam}>{[0, 1, 2, 3, 4].map((n) => <i key={n} style={{ "--wisp": n } as React.CSSProperties} />)}</span>}
         <span aria-hidden="true" className={styles.sparks}>{[0, 1, 2, 3, 4, 5, 6].map((n) => <i key={n} style={{ "--spark": n } as React.CSSProperties} />)}</span>
       </div>)}
       </div>
       <div className={styles.controls}>
-        <span>{plates.map(plate => plate[locale]).join(" · ")}</span>
+        <span>{plates.map(plate => plate[bl(locale)]).join(" · ")}</span>
         <button type="button" onClick={pause} aria-pressed={paused} aria-label={locale === "vi" ? "Tạm dừng / tiếp tục đổi món" : "Gerichte pausieren / abspielen"}>{paused ? "▶" : "Ⅱ"}</button>
         <button type="button" onClick={next} aria-label={locale === "vi" ? "Món tiếp theo" : "Nächstes Gericht"}>→</button>
       </div>

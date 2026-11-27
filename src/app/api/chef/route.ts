@@ -30,6 +30,7 @@ const KEY = process.env.GOOGLE_GENAI_API_KEY;
 /** Câu dự phòng — nguyên văn KIT, không diễn đạt lại. */
 const DU_PHONG: Record<Locale, string> = {
   de: "Ich kann dazu keine sichere Empfehlung aus den vorhandenen Menüdaten ableiten. Soll ich dich mit unserem Service verbinden?",
+  en: "Ich kann dazu keine sichere Empfehlung aus den vorhandenen Menüdaten ableiten. Soll ich dich mit unserem Service verbinden?",
   vi: "Ich kann dazu keine sichere Empfehlung aus den vorhandenen Menüdaten ableiten. Soll ich dich mit unserem Service verbinden?",
 };
 

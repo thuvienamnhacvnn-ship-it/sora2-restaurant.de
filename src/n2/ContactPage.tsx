@@ -15,6 +15,7 @@ import { tx } from "./text";
 
 const L = {
   de: { address: "Adresse", hours: "Öffnungszeiten", phone: "Telefon", map: "Karte laden", route: "Route planen", consent: "Beim Laden der Karte werden Daten an Google übertragen.", name: "Ihr Name *", mail: "E-Mail-Adresse *", msg: "Ihre Nachricht *", send: "Senden", sent: "Danke! Bitte rufen Sie uns kurz an, damit wir Ihre Nachricht sicher erhalten:" },
+  en: { address: "Address", hours: "Opening hours", phone: "Phone", map: "Load map", route: "Get directions", consent: "Loading the map transfers data to Google.", name: "Your name *", mail: "Email address *", msg: "Your message *", send: "Send", sent: "Thank you! Please give us a quick call so we are sure to receive your message:" },
   vi: { address: "Địa chỉ", hours: "Giờ mở cửa", phone: "Điện thoại", map: "Tải bản đồ", route: "Chỉ đường", consent: "Khi tải bản đồ, dữ liệu sẽ được gửi tới Google.", name: "Họ tên *", mail: "E-Mail *", msg: "Lời nhắn *", send: "Gửi", sent: "Cảm ơn! Vui lòng gọi điện để chúng tôi chắc chắn nhận được lời nhắn:" },
 } as const;
 
@@ -64,7 +65,7 @@ export function ContactPage({ locale, mapImage }: { locale: Locale; mapImage: st
               {mapImage && <Image src={mapImage} alt="" fill sizes="(max-width: 860px) 100vw, 48vw" className="n2b-map-img" />}
               <Pin />
               <span className="n2b-map-city">{mapImage ? a.city : a.street}</span>
-              {mapImage && <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="n2b-map-credit">© OpenStreetMap-Mitwirkende</a>}
+              {mapImage && <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="n2b-map-credit">© OpenStreetMap{locale === "en" ? " contributors" : "-Mitwirkende"}</a>}
             </>
           )}
           <a className="n2b-route" href={directionsHref()} target="_blank" rel="noopener noreferrer"><Nav /> {l.route}</a>

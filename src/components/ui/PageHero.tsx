@@ -71,7 +71,7 @@ export function PageHero({
         <div aria-hidden="true" className="sora2-subhero-scrim" />
         <FallingPetals className="sora-subpage-petals" />
         <div className="sora2-subhero-in">
-          <p className="sora2-subhero-crumb">{locale === "vi" ? "Chi nhánh 2" : "Filiale 2"} <i aria-hidden="true">/</i> {wordmark}</p>
+          <p className="sora2-subhero-crumb">{locale === "vi" ? "Chi nhánh 2" : locale === "en" ? "Branch 2" : "Filiale 2"} <i aria-hidden="true">/</i> {wordmark}</p>
           <h1 className="sora2-subhero-title">{wordmark}</h1>
           <span aria-hidden="true" className="sora2-subhero-rule" />
           {(eyebrow || children) && (

@@ -16,7 +16,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { CategoryCard } from "./CategoryCard";
-import { href, type Locale } from "@/lib/i18n";
+import { bl, href, type Locale } from "@/lib/i18n";
 
 type MucDanhMuc = {
   /** Mã nhóm trong `data/categories.json` — dùng cho đường dẫn lọc thực đơn. */
@@ -143,7 +143,7 @@ export function CategoryShowcase({
         category={sushi.anh}
         anh={anhThe(sushi.anh)}
         han={sushi.han}
-        tua={sushi.tua[locale]}
+        tua={sushi.tua[bl(locale)]}
         phu={sushi.phu}
         nhanNut={nhanNut}
         /* 44,2% vùng nội dung ở máy tính, cả bề ngang ở điện thoại. */
@@ -158,7 +158,7 @@ export function CategoryShowcase({
             category={m.anh}
             anh={anhThe(m.anh)}
             han={m.han}
-            tua={m.tua[locale]}
+            tua={m.tua[bl(locale)]}
             phu={m.phu}
             nhanNut={nhanNut}
             sizes="(max-width: 767px) 100vw, (max-width: 1199px) calc((100vw - 88px) / 2), calc((100vw - 250px) * 0.27)"

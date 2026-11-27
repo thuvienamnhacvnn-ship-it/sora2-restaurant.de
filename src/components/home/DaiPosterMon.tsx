@@ -31,7 +31,7 @@
  */
 import Image from "next/image";
 import Link from "next/link";
-import { href, type Locale } from "@/lib/i18n";
+import { bl, href, type Locale } from "@/lib/i18n";
 
 /*
  * Thứ tự theo ảnh mẫu của Sếp (Sushi -> Việt -> Món chính -> Tráng miệng),
@@ -91,11 +91,11 @@ export function DaiPosterMon({ locale }: { locale: Locale }) {
                 top: "64.8%",
                 transform: "translateY(-50%)",
                 fontFamily: "var(--font-serif)",
-                fontSize: `${Math.min(7.5, 126 / t.tua[locale].length)}cqw`,
+                fontSize: `${Math.min(7.5, 126 / t.tua[bl(locale)].length)}cqw`,
                 lineHeight: 1,
               }}
             >
-              {t.tua[locale]}
+              {t.tua[bl(locale)]}
             </span>
 
             {/*

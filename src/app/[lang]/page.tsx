@@ -2,19 +2,12 @@
  * TRANG CHỦ chi nhánh 2 — bộ template mới (n2): banner hero có màn hình gắn tường,
  * khối "Unsere Küche", dải CTA đặt bàn. Bố cục/CSS bản cũ đã bỏ.
  */
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { HomeHero2 } from "@/components/home/HomeHero2";
-import { getT, isLocale } from "@/lib/i18n";
+import { isLocale } from "@/lib/i18n";
 import { HomeSections } from "@/n2/HomeSections";
 import { restaurant } from "@/data/restaurant";
 import { SITE_URL } from "@/data/site";
-
-export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isLocale(lang)) return {};
-  return { description: getT(lang)("meta.homeDescription") };
-}
 
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
