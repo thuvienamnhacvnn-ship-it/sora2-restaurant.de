@@ -1,0 +1,8 @@
+_shots
+_templates
+_w-agent
+scratchpad
+.next
+node_modules
+*.log
+.tmp-cmp

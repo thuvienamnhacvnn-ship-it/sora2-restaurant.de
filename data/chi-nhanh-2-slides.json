@@ -1,0 +1,4 @@
+{
+  "_ghiChu": "Màn hình phụ trang chủ chi nhánh 2. Để mảng `slides` RỖNG thì tạm dùng ảnh món của thực đơn. Khi có ảnh thật: thả file vào public/chi-nhanh-2/mon/ rồi thêm {\"src\":\"/chi-nhanh-2/mon/ten.webp\",\"id\":\"<id món trong menu>\"} — tên + giá lấy từ thực đơn.",
+  "slides": []
+}

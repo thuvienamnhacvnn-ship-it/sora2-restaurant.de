@@ -1,0 +1,71 @@
+{
+  "_ghiChu": "Ảnh đĩa minh hoạ cho các món và nhóm hiện có tại SoRa chi nhánh 2. Tệp ảnh WebP nền trong nằm trong public/dishes.",
+  "_nhom": [
+    "sushi",
+    "hauptgerichte",
+    "vietnamesische-kueche"
+  ],
+  "dishes": [
+    {
+      "id": "sushi-sashimi-mix",
+      "category": "sushi",
+      "de": "Sushi & Sashimi Mix",
+      "vi": "Sushi & sashimi thập cẩm",
+      "foot": 16.27,
+      "width": 1100,
+      "height": 1100,
+      "nong": false
+    },
+    {
+      "id": "curry-rot-haehnchen",
+      "category": "hauptgerichte",
+      "de": "Rotes Curry mit Hähnchen",
+      "vi": "Cà ri đỏ gà",
+      "foot": 8.12,
+      "width": 1100,
+      "height": 825,
+      "nong": true
+    },
+    {
+      "id": "ente-curry",
+      "category": "hauptgerichte",
+      "de": "Ente im Curry",
+      "vi": "Vịt cà ri",
+      "foot": 8.61,
+      "width": 1100,
+      "height": 825,
+      "nong": true
+    },
+    {
+      "id": "rind-pak-choi",
+      "category": "hauptgerichte",
+      "de": "Rind mit Pak Choi",
+      "vi": "Bò xào cải thìa",
+      "foot": 12,
+      "width": 1100,
+      "height": 825,
+      "nong": true
+    },
+    {
+      "id": "pho-rind",
+      "category": "vietnamesische-kueche",
+      "de": "Phở mit Rind",
+      "vi": "Phở bò",
+      "foot": 15.27,
+      "width": 1100,
+      "height": 1100,
+      "nong": true
+    },
+    {
+      "id": "gebratene-nudeln-garnelen",
+      "category": "vietnamesische-kueche",
+      "de": "Gebratene Nudeln mit Garnelen",
+      "vi": "Mì xào tôm",
+      "foot": 18.64,
+      "width": 1100,
+      "height": 1100,
+      "nong": true
+    }
+  ],
+  "_ghiChuNong": "nong = món nóng, có khói bốc trên đĩa (Sếp 12/10). Đội tự phân theo tên món — sai thì sửa thẳng ở đây."
+}

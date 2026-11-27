@@ -1,0 +1,56 @@
+{
+  "_nguon": "Sora 2.pdf, trang 1 và 41. Địa chỉ, hotline và giờ mở cửa khớp nhau.",
+  "_ngayDoc": "2026-11-26",
+  "name": "SoRa Restaurant",
+  "tagline": "Japanese & Vietnamese Cuisine",
+  "address": {
+    "street": "Im Wallgraben 26",
+    "postalCode": "79761",
+    "city": "Waldshut-Tiengen",
+    "country": "DE",
+    "_daXacMinh": true
+  },
+  "phones": [
+    {
+      "label": "Hotline",
+      "number": "01627 / 279999",
+      "e164": "+491627279999",
+      "_daXacMinh": true
+    }
+  ],
+  "openingHours": {
+    "text": {
+      "de": "Mo. - So.: 11:00 - 22:30 Uhr",
+      "vi": "Thứ Hai – Chủ Nhật: 11:00 – 22:30"
+    },
+    "schema": [
+      {
+        "days": [
+          "Mo",
+          "Tu",
+          "We",
+          "Th",
+          "Fr",
+          "Sa",
+          "Su"
+        ],
+        "open": "11:00",
+        "close": "22:30"
+      }
+    ],
+    "_daXacMinh": true,
+    "_ghiChu": "Thực đơn in KHÔNG nói tới ngày nghỉ hay giờ nghỉ trưa. Đừng tự thêm."
+  },
+  "email": null,
+  "whatsapp": null,
+  "instagram": "sorarestaurant.de",
+  "tiktok": "raso63776",
+  "banDoDaXacNhan": true,
+  "googleMapsFtid": null,
+  "toaDo": {
+    "lat": 47.6234582,
+    "lng": 8.2121421
+  },
+  "googleMapsCid": null,
+  "_ghiChuToaDo": "OpenStreetMap Nominatim, điểm số nhà Im Wallgraben 26."
+}

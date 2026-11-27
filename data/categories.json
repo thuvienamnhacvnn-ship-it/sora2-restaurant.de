@@ -1,0 +1,441 @@
+[
+  {
+    "id": "suppen",
+    "name": {
+      "de": "Kleine Suppen",
+      "vi": "Súp"
+    },
+    "subtitle": {
+      "de": "Small Soups",
+      "vi": "Súp nhỏ"
+    },
+    "order": 1,
+    "itemCount": 3,
+    "subcategories": [
+      {
+        "id": "kleine-suppen",
+        "name": {
+          "de": "Kleine Suppen",
+          "vi": "Súp nhỏ"
+        },
+        "order": 1,
+        "itemCount": 3
+      }
+    ]
+  },
+  {
+    "id": "vorspeisen",
+    "name": {
+      "de": "Vorspeisen",
+      "vi": "Khai vị"
+    },
+    "subtitle": {
+      "de": "Starters",
+      "vi": "Món khai vị"
+    },
+    "order": 2,
+    "itemCount": 8,
+    "subcategories": [
+      {
+        "id": "vorspeisen",
+        "name": {
+          "de": "Vorspeisen",
+          "vi": "Khai vị"
+        },
+        "order": 1,
+        "itemCount": 8
+      }
+    ]
+  },
+  {
+    "id": "salate",
+    "name": {
+      "de": "Salate & Mixteller",
+      "vi": "Salad & Đĩa tổng hợp"
+    },
+    "subtitle": {
+      "de": "Salads & Mixed Platters",
+      "vi": "Salad và đĩa tổng hợp"
+    },
+    "order": 3,
+    "itemCount": 4,
+    "subcategories": [
+      {
+        "id": "salate-mixteller",
+        "name": {
+          "de": "Salate & Mixteller",
+          "vi": "Salad & Đĩa tổng hợp"
+        },
+        "order": 1,
+        "itemCount": 4
+      }
+    ]
+  },
+  {
+    "id": "hauptgerichte",
+    "name": {
+      "de": "Hauptgerichte",
+      "vi": "Món chính"
+    },
+    "subtitle": {
+      "de": "Main Courses",
+      "vi": "Món chính"
+    },
+    "order": 4,
+    "itemCount": 9,
+    "subcategories": [
+      {
+        "id": "hauptgerichte",
+        "name": {
+          "de": "Hauptgerichte",
+          "vi": "Món chính"
+        },
+        "order": 1,
+        "itemCount": 9
+      }
+    ]
+  },
+  {
+    "id": "vietnamese-classics",
+    "name": {
+      "de": "Vietnamesische Klassiker",
+      "vi": "Món Việt truyền thống"
+    },
+    "subtitle": {
+      "de": "Vietnamese Classics",
+      "vi": "Món Việt kinh điển"
+    },
+    "order": 5,
+    "itemCount": 4,
+    "subcategories": [
+      {
+        "id": "vietnamesische-klassiker",
+        "name": {
+          "de": "Vietnamesische Klassiker",
+          "vi": "Món Việt truyền thống"
+        },
+        "order": 1,
+        "itemCount": 4
+      }
+    ]
+  },
+  {
+    "id": "nudeln-reisgerichte",
+    "name": {
+      "de": "Nudeln & Reisgerichte",
+      "vi": "Mì & Cơm"
+    },
+    "subtitle": {
+      "de": "Noodle & Rice Dishes",
+      "vi": "Các món mì và cơm"
+    },
+    "order": 6,
+    "itemCount": 9,
+    "subcategories": [
+      {
+        "id": "nudeln-reisgerichte",
+        "name": {
+          "de": "Nudeln & Reisgerichte",
+          "vi": "Mì & Cơm"
+        },
+        "order": 1,
+        "itemCount": 9
+      }
+    ]
+  },
+  {
+    "id": "desserts",
+    "name": {
+      "de": "Desserts",
+      "vi": "Tráng miệng"
+    },
+    "subtitle": {
+      "de": "Desserts",
+      "vi": "Món tráng miệng"
+    },
+    "order": 7,
+    "itemCount": 3,
+    "subcategories": [
+      {
+        "id": "desserts",
+        "name": {
+          "de": "Desserts",
+          "vi": "Tráng miệng"
+        },
+        "order": 1,
+        "itemCount": 3
+      }
+    ]
+  },
+  {
+    "id": "sushi",
+    "name": {
+      "de": "Sushi",
+      "vi": "Sushi"
+    },
+    "subtitle": {
+      "de": "Sushi Selections",
+      "vi": "Các loại sushi"
+    },
+    "order": 8,
+    "itemCount": 125,
+    "subcategories": [
+      {
+        "id": "nigiri",
+        "name": {
+          "de": "Nigiri",
+          "vi": "Nigiri"
+        },
+        "order": 1,
+        "itemCount": 12
+      },
+      {
+        "id": "sashimi",
+        "name": {
+          "de": "Sashimi",
+          "vi": "Sashimi"
+        },
+        "order": 2,
+        "itemCount": 3
+      },
+      {
+        "id": "poke-bowl",
+        "name": {
+          "de": "Poke Bowl",
+          "vi": "Poke Bowl"
+        },
+        "order": 3,
+        "itemCount": 5,
+        "note": {
+          "de": "Sushi-Reis, Seealgen, Avocado, Edamame, Gurke, Sesam, Wakame-Salat",
+          "vi": "Cơm sushi, rong biển, bơ, đậu nành edamame, dưa leo, mè, salad wakame"
+        }
+      },
+      {
+        "id": "maki",
+        "name": {
+          "de": "Maki",
+          "vi": "Maki"
+        },
+        "order": 4,
+        "itemCount": 23,
+        "pieces": 8
+      },
+      {
+        "id": "inside-out",
+        "name": {
+          "de": "Inside Out",
+          "vi": "Inside Out"
+        },
+        "order": 5,
+        "itemCount": 14,
+        "pieces": 8
+      },
+      {
+        "id": "veggie-io",
+        "name": {
+          "de": "Veggie I.O. Rolls",
+          "vi": "Inside Out rau củ"
+        },
+        "order": 6,
+        "itemCount": 4,
+        "pieces": 8
+      },
+      {
+        "id": "special-roll",
+        "name": {
+          "de": "Special Roll",
+          "vi": "Special Roll"
+        },
+        "order": 7,
+        "itemCount": 12,
+        "pieces": 8
+      },
+      {
+        "id": "crunchy-roll",
+        "name": {
+          "de": "Crunchy Roll",
+          "vi": "Crunchy Roll"
+        },
+        "order": 8,
+        "itemCount": 14
+      },
+      {
+        "id": "mini-crunchy-roll",
+        "name": {
+          "de": "Mini Crunchy Roll",
+          "vi": "Mini Crunchy Roll"
+        },
+        "order": 9,
+        "itemCount": 23,
+        "pieces": 8
+      },
+      {
+        "id": "sushi-menu",
+        "name": {
+          "de": "Sushi Menü",
+          "vi": "Set sushi"
+        },
+        "order": 10,
+        "itemCount": 15
+      }
+    ]
+  },
+  {
+    "id": "getraenke",
+    "name": {
+      "de": "Getränke",
+      "vi": "Đồ uống"
+    },
+    "subtitle": {
+      "de": "Drinks",
+      "vi": "Thức uống"
+    },
+    "order": 9,
+    "itemCount": 66,
+    "subcategories": [
+      {
+        "id": "limonaden",
+        "name": {
+          "de": "Limonaden",
+          "vi": "Nước chanh nhà làm"
+        },
+        "order": 1,
+        "itemCount": 9,
+        "note": {
+          "de": "hausgemachte Fruchtsaft-Limonaden · 0,5 L",
+          "vi": "Nước trái cây có ga nhà làm · 0,5 L"
+        }
+      },
+      {
+        "id": "fruchtsaefte",
+        "name": {
+          "de": "Fruchtsäfte",
+          "vi": "Nước ép trái cây"
+        },
+        "order": 2,
+        "itemCount": 2
+      },
+      {
+        "id": "homemades",
+        "name": {
+          "de": "Homemades",
+          "vi": "Đồ uống nhà làm"
+        },
+        "order": 3,
+        "itemCount": 4,
+        "note": {
+          "de": "Hausgemacht · 0,3 L",
+          "vi": "Nhà làm · 0,3 L"
+        }
+      },
+      {
+        "id": "softdrinks",
+        "name": {
+          "de": "Softdrinks",
+          "vi": "Nước ngọt"
+        },
+        "order": 4,
+        "itemCount": 3
+      },
+      {
+        "id": "tee",
+        "name": {
+          "de": "Tee",
+          "vi": "Trà"
+        },
+        "order": 5,
+        "itemCount": 6,
+        "note": {
+          "de": "pro Tasse",
+          "vi": "tính theo tách"
+        }
+      },
+      {
+        "id": "kaffee",
+        "name": {
+          "de": "Kaffee",
+          "vi": "Cà phê"
+        },
+        "order": 6,
+        "itemCount": 6,
+        "note": {
+          "de": "Kaffeespezialitäten",
+          "vi": "Các món cà phê"
+        }
+      },
+      {
+        "id": "longdrinks",
+        "name": {
+          "de": "Longdrinks",
+          "vi": "Longdrink"
+        },
+        "order": 7,
+        "itemCount": 7
+      },
+      {
+        "id": "cocktails",
+        "name": {
+          "de": "Cocktails",
+          "vi": "Cocktail"
+        },
+        "order": 8,
+        "itemCount": 5
+      },
+      {
+        "id": "cocktails-alkoholfrei",
+        "name": {
+          "de": "Cocktails alkoholfrei",
+          "vi": "Cocktail không cồn"
+        },
+        "order": 9,
+        "itemCount": 2
+      },
+      {
+        "id": "weisswein",
+        "name": {
+          "de": "Weißwein",
+          "vi": "Vang trắng"
+        },
+        "order": 10,
+        "itemCount": 7
+      },
+      {
+        "id": "rotwein",
+        "name": {
+          "de": "Rotwein",
+          "vi": "Vang đỏ"
+        },
+        "order": 11,
+        "itemCount": 4
+      },
+      {
+        "id": "bier-vom-fass",
+        "name": {
+          "de": "Bier vom Fass",
+          "vi": "Bia tươi"
+        },
+        "order": 12,
+        "itemCount": 2
+      },
+      {
+        "id": "flaschenbier",
+        "name": {
+          "de": "Flaschenbier",
+          "vi": "Bia chai"
+        },
+        "order": 13,
+        "itemCount": 6
+      },
+      {
+        "id": "alkohol-spirituosen",
+        "name": {
+          "de": "Alkohol / Spirituosen",
+          "vi": "Rượu mạnh"
+        },
+        "order": 14,
+        "itemCount": 3
+      }
+    ]
+  }
+]
