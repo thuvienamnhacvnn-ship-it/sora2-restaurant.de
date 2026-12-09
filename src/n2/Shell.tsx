@@ -31,7 +31,7 @@ export function N2Shell({ locale, children }: { locale: Locale; children: ReactN
       <N2Nav locale={locale} />
       <CartProvider locale={locale}>
         <main id="inhalt" className="n2-main">{children}</main>
-        <MobileApp locale={locale} tel={phone ? telHref(phone) : null} route={route} />
+        <MobileApp locale={locale} tel={phone ? telHref(phone) : null} route={route} hours={hrs ? { open: hrs.open, close: hrs.close } : null} />
       </CartProvider>
       <footer className="n2-foot">
         <div className="n2-foot-in">

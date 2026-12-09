@@ -31,7 +31,7 @@ export function HomeHero2({ locale }: { locale: Locale }) {
       <div className="n2h-stage">
         <Image src={NEN} alt="" fill priority sizes="100vw" className="n2h-bg" aria-hidden="true" />
         <Image src={NEN} alt="" width={1672} height={941} sizes="100vw" loading="eager" className="n2h-bg2" aria-hidden="true" />
-        <Image src="/chi-nhanh-2/hero-plate-mobile-v4.webp" alt="" width={852} height={1846} sizes="100vw" loading="eager" className="n2h-mob" aria-hidden="true" />
+        <Image src="/chi-nhanh-2/hero-plate-mobile-v6.webp" alt="" width={852} height={1846} sizes="100vw" loading="eager" className="n2h-mob" aria-hidden="true" />
         <Image src="/chi-nhanh-2/chu-sora-restaurant.webp" alt="SoRa Restaurant — Sushi Bar & Vietnamese Cuisine" width={1600} height={336} sizes="24vw" priority className="n2h-sign" />
         <div className="n2h-screen">
           <MonitorScreen slides={SLIDES} label={t.screen} />

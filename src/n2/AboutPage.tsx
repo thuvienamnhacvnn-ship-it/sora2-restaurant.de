@@ -29,8 +29,8 @@ export function AboutPage({ locale }: { locale: Locale }) {
       <section className="n2b-about">
         <div className="n2b-about-top">
           <div className="n2b-about-photos">
-            <span className="n2b-about-big"><Image src="/anh/restaurant-01.webp" alt="" fill sizes="(max-width: 860px) 90vw, 44vw" /></span>
-            <span className="n2b-about-small"><Image src="/chi-nhanh-2/res-plate-v3.webp" alt="" fill sizes="20vw" className="n2b-blossom" /></span>
+            <span className="n2b-about-big"><Image src="/anh/restaurant-01.webp" alt="" fill sizes="(max-width: 860px) 90vw, 44vw" className="n2-led-d" /><Image src="/chi-nhanh-2/day-portrait-mid-v2.webp" alt="" fill sizes="90vw" className="n2-led-m" /></span>
+            <span className="n2b-about-small"><Image src="/chi-nhanh-2/res-plate-v3.webp" alt="" fill sizes="20vw" className="n2b-blossom n2-led-d" /><Image src="/chi-nhanh-2/day-portrait-top-v1.webp" alt="" fill sizes="40vw" className="n2-led-m" /></span>
           </div>
           <div className="n2b-about-text">
             <p className="n2b-eyebrow"><i /><span>{LABEL[locale]}</span><i /></p>
@@ -49,7 +49,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
         </ul>
       </section>
       <section className="n2b-strip">
-        <Image src="/hero/restaurant-lounge.png" alt="" fill sizes="100vw" />
+        <Image src="/hero/restaurant-lounge.png" alt="" fill sizes="100vw" className="n2-led-d" /><Image src="/chi-nhanh-2/day-strip-v1.webp" alt="" fill sizes="100vw" className="n2-led-m" />
         <Link href={href("/reservierung", locale)} className="n2b-reserve">{t.reserve} <span aria-hidden="true">›</span></Link>
       </section>
     </>

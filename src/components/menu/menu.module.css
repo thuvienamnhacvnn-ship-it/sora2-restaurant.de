@@ -1596,3 +1596,13 @@
 /* Các bảng danh mục đều nằm sẵn trong DOM, bảng không xem mang [hidden]: bảng HIỆN đầu tiên không lề trên. */
 .menuBody > div > .bang { margin-top: 0; }
 .menuBody > div > .bang:not([hidden]) ~ .bang:not([hidden]) { margin-top: 24px; }
+
+/* mobile: nền banner ban ngày, tông lạnh (Sếp 05/12/2026) */
+@media (max-width: 767px) {
+  .menuHeroImage { filter: none; }
+  .menuHero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(236,241,246,.72), rgba(236,241,246,.35)); }
+}
+
+@media (max-width: 767px) {
+  .menuHero .tab, .menuHero .chip { background: #0f1822d9; }
+}

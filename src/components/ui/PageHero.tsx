@@ -67,7 +67,8 @@ export function PageHero({
   if (page !== "home" && !big) {
     return (
       <section className="sora2-subhero" data-subpage-banner="">
-        <Image src="/chi-nhanh-2/nen-sub-v2.webp" alt="" fill priority sizes="100vw" className="sora2-subhero-img" />
+        <Image src="/chi-nhanh-2/nen-sub-v2.webp" alt="" fill priority sizes="100vw" className="sora2-subhero-img sora2-subhero-img--d" />
+        <Image src="/chi-nhanh-2/nen-sub-day-v1.webp" alt="" fill priority sizes="100vw" className="sora2-subhero-img sora2-subhero-img--m" />
         <div aria-hidden="true" className="sora2-subhero-scrim" />
         <FallingPetals className="sora-subpage-petals" />
         <div className="sora2-subhero-in">

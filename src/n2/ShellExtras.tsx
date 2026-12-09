@@ -52,7 +52,7 @@ export function OpenBadge({ locale, open, close }: { locale: Locale; open: strin
 
 const rest = (pathname: string) => pathname.replace(/^\/(de|en|vi)(?=\/|$)/, "");
 
-export function MobileApp({ locale, tel, route }: { locale: Locale; tel: string | null; route: string }) {
+export function MobileApp({ locale, tel, route, hours }: { locale: Locale; tel: string | null; route: string; hours?: { open: string; close: string } | null }) {
   const d = D[locale];
   const pathname = usePathname();
   const cart = useCart();
@@ -67,13 +67,12 @@ export function MobileApp({ locale, tel, route }: { locale: Locale; tel: string 
   }, []);
   const isHome = pathname === href("/", locale);
   const on = (path: string) => pathname.startsWith(href(path, locale));
-  const moreOn = ["/galerie", "/ueber-uns", "/kontakt", "/impressum", "/datenschutz"].some(on) && !on("/ueber-uns/angebote");
+  const moreOn = ["/galerie", "/ueber-uns", "/kontakt", "/impressum", "/datenschutz"].some(on);
   const close = () => sheet.current?.close();
   const left = [
     { path: "/speisekarte", icon: "utensils", label: d.menu },
     { path: "/reservierung", icon: "calendar", label: d.table },
   ] as const;
-  const right = [{ path: "/ueber-uns/angebote", icon: "gift", label: d.events }] as const;
   return (
     <>
       <header className={`n2-mtop${isHome ? " is-home" : ""}${solid ? " is-solid" : ""}`}>
@@ -82,8 +81,7 @@ export function MobileApp({ locale, tel, route }: { locale: Locale; tel: string 
           <span />
         ) : (
           <Link href={href("/", locale)} className="n2-mbrand" aria-label="SoRa — Home">
-            <Image src="/logo/logo-96.webp" alt="" width={40} height={40} priority />
-            <span>SoRa<small>Restaurant</small></span>
+            <Image src="/logo/logo-96.webp" alt="" width={72} height={72} priority />
           </Link>
         )}
         <div className="n2-mlang" role="group" aria-label={d.lang}>
@@ -108,12 +106,17 @@ export function MobileApp({ locale, tel, route }: { locale: Locale; tel: string 
           <b><Icon name="shopping-cart" size={26} />{cart.count > 0 && <i>{cart.count}</i>}</b>
           <span>{d.order}</span>
         </button>
-        {right.map((it) => (
-          <Link key={it.path} href={href(it.path, locale)} aria-current={on(it.path) ? "page" : undefined}>
-            <Icon name={it.icon} size={22} />
-            <span>{it.label}</span>
+        {tel ? (
+          <a href={tel} aria-label={`${d.call} ${restaurant.phones[0]?.number ?? ""}`}>
+            <Icon name="phone" size={22} />
+            <span>{d.call}</span>
+          </a>
+        ) : (
+          <Link href={href("/kontakt", locale)} aria-current={on("/kontakt") ? "page" : undefined}>
+            <Icon name="map-pin" size={22} />
+            <span>{d.contact}</span>
           </Link>
-        ))}
+        )}
         <button type="button" className={moreOn ? "is-on" : undefined} aria-haspopup="dialog" onClick={() => sheet.current?.showModal()}>
           <Icon name="menu" size={22} />
           <span>{d.more}</span>
@@ -123,15 +126,23 @@ export function MobileApp({ locale, tel, route }: { locale: Locale; tel: string 
       <dialog ref={sheet} className="n2-sheet" aria-label={d.more} onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
         <div className="n2-sheet-body">
           <span className="n2-sheet-grip" aria-hidden="true" />
+          {hours && <OpenBadge locale={locale} open={hours.open} close={hours.close} />}
           <div className="n2-sheet-grid">
             <Link href={href("/", locale)} onClick={close}><Icon name="home" size={22} />{d.home}</Link>
+            <Link href={href("/ueber-uns/angebote", locale)} onClick={close}><Icon name="gift" size={22} />{d.events}</Link>
             <Link href={href("/galerie", locale)} onClick={close}><Icon name="images" size={22} />{d.gallery}</Link>
             <Link href={href("/ueber-uns", locale)} onClick={close}><Icon name="users" size={22} />{d.about}</Link>
             <Link href={href("/kontakt", locale)} onClick={close}><Icon name="mail" size={22} />{d.contact}</Link>
+            <Link href={href("/reservierung", locale)} onClick={close}><Icon name="calendar" size={22} />{d.table}</Link>
           </div>
           <div className="n2-sheet-act">
             {tel && <a href={tel}><Icon name="phone" size={20} />{d.call}<small>{restaurant.phones[0]?.number}</small></a>}
             <a href={route} target="_blank" rel="noopener noreferrer"><Icon name="send" size={20} />{d.route}</a>
+          </div>
+          <div className="n2-sheet-lang" role="group" aria-label={d.lang}>
+            {(["de", "en", "vi"] as const).map((code) => (
+              <Link key={code} href={`/${code}${rest(pathname)}`} hrefLang={code} aria-current={code === locale ? "true" : undefined} onClick={close}>{code.toUpperCase()}</Link>
+            ))}
           </div>
           <div className="n2-sheet-foot">
             <span className="n2-sheet-soc">

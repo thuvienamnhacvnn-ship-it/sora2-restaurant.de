@@ -138,3 +138,39 @@
   .n2-mtop { transition: transform .25s ease, opacity .2s ease, visibility 0s; }
   .n2-mtop.is-solid { background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; transform: translateY(-110%); opacity: 0; visibility: hidden; transition: transform .25s ease, opacity .2s ease, visibility 0s .25s; }
 }
+
+/* ===== Sếp 06/12: bỏ thanh nền tối trên banner; logo cao, cân giữa, tiêu đề ngay dưới; thanh đáy chuẩn app nhà hàng ===== */
+@media (max-width: 860px) {
+  .n2-mtop, .n2-mtop.is-home, .n2-mtop.is-solid { background: none !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; padding: calc(env(safe-area-inset-top, 0px) + 6px) 14px 0; }
+  .n2-mbrand img { width: 72px; height: 72px; filter: drop-shadow(0 3px 6px rgba(15, 30, 45, .45)); }
+  .n2-mtop.is-solid .n2-mbrand img { width: 72px; height: 72px; }
+  .n2-mlang { background: rgba(14, 21, 29, .55); }
+  .n2-banner { padding-top: calc(env(safe-area-inset-top, 0px) + 98px); min-height: 250px; }
+  .n2-banner .n2-crumb { margin-top: 0; justify-content: center; }
+  .n2-legal { padding-top: 96px; }
+
+  /* thanh đáy */
+  .n2-dock { height: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  .n2-dock > a, .n2-dock > button:not(.n2-dock-main) { position: relative; height: 64px; font-size: 11px; }
+  .n2-dock > a[aria-current=page]::before, .n2-dock > button.is-on::before { content: ""; position: absolute; top: 0; left: 50%; width: 28px; height: 3px; margin-left: -14px; border-radius: 0 0 3px 3px; background: #cdb176; }
+  .n2-dock > a[href^="tel:"] svg { color: #7fd1a0; }
+  .n2-dock > a:active, .n2-dock > button:not(.n2-dock-main):active { transform: scale(.94); }
+
+  /* bảng Mehr */
+  .n2-sheet-body > .n2-open { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 0 12px; font-size: 13px; color: #f1f5f9; }
+  .n2-sheet-body > .n2-open i { width: 9px; height: 9px; border-radius: 50%; background: #d46a6a; }
+  .n2-sheet-body > .n2-open.is-open i { background: #5fcf8e; box-shadow: 0 0 0 4px rgba(95, 207, 142, .18); }
+  .n2-sheet-grid { grid-template-columns: 1fr 1fr; }
+  .n2-sheet-lang { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+  .n2-sheet-lang a { min-width: 56px; height: 40px; display: grid; place-items: center; border-radius: 9999px; border: 1px solid rgba(205, 177, 118, .4); color: #f1f5f9; font-size: 13px; font-weight: 600; text-decoration: none; }
+  .n2-sheet-lang a[aria-current=true] { background: #cdb176; color: #14100a; border-color: #cdb176; }
+}
+@media (max-width: 860px) {
+  .n2-sheet-body { background: #0e151d; border-top-color: #cdb176; }
+  .n2-sheet-grid a { background: rgba(205, 177, 118, .06); border-color: rgba(205, 177, 118, .32); color: #f1f5f9; }
+  .n2-sheet-grid svg, .n2-sheet-soc { color: #cdb176; }
+  .n2-sheet-act a { background: #1f4a6b; }
+  .n2-sheet-act a:last-child { background: #0a1017; border-color: #cdb176; }
+  .n2-sheet-x { color: #f1f5f9; border-color: rgba(205, 177, 118, .32); }
+  .n2-sheet-body > .n2-open { border-color: rgba(205, 177, 118, .32); }
+}

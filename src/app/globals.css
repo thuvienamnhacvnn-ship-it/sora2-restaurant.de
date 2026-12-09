@@ -1968,3 +1968,97 @@ img.sora-be-trung-bay {
 .sora2-subhero-copy { margin-top: 16px; max-width: 640px; color: #cbbfa8; }
 .sora2-subhero-eyebrow { font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: #cbbfa8; }
 @media (max-width: 767px) { .sora2-subhero { padding: 76px 16px 24px; } }
+
+/* ===== MOBILE — tông lạnh, cảnh ban ngày, không đèn LED (Sếp 05/12/2026) ===== */
+.sora2-subhero-img--m { display: none; }
+@media (max-width: 767px) {
+  .sora2-subhero-img--d { display: none; }
+  .sora2-subhero-img--m { display: block; object-position: 50% 30%; filter: none !important; }
+  .sora2-subhero { background: #e9edf1; border-bottom-color: rgba(30,48,66,.25); }
+  .sora2-subhero-scrim { background: linear-gradient(180deg, rgba(236,241,246,.78) 0%, rgba(236,241,246,.55) 60%, rgba(236,241,246,.2) 100%); }
+  .sora2-subhero-crumb, .sora2-subhero-eyebrow { color: #3a4f66; }
+  .sora2-subhero-title { color: #14222f; }
+  .sora2-subhero-copy { color: #2c3e50; }
+  .sora2-subhero-rule { background: linear-gradient(90deg,#8a6f3a,transparent); }
+}
+
+/* ===== MOBILE — bảng màu lạnh (xanh than/xám đá), vàng chỉ làm điểm nhấn ===== */
+@media (max-width: 860px) {
+  :root {
+    --color-bg: #0e151d;
+    --color-elevated: #141d27;
+    --color-surface: #1a2531;
+    --color-wood: #202d3b;
+    --color-gold: #cdb176;
+    --color-gold-bright: #e6d2a2;
+    --color-ivory: #e9eef3;
+    --color-text: #f1f5f9;
+    --color-muted: #a8b5c3;
+    --color-line: #3c4b5d;
+    --color-midnight: #1b2a3d;
+  }
+  .n2h { background: #dfe6ec; border-bottom-color: rgba(30,48,66,.3); }
+  .n2h::after { display: none; }
+  .n2h .n2h-text h1 { color: #15232f; text-shadow: 0 1px 0 rgba(255,255,255,.6), 0 3px 6px rgba(20,34,47,.28); }
+  .n2h-rule { background: linear-gradient(90deg, #8a6f3a, rgba(138,111,58,.1)); }
+  .n2h-btn:not(.n2h-btn--red) { background: #13202c; border-color: #cdb176; color: #f1f5f9; }
+  .n2h-btn--red { background: #8f1c24; border-color: #8f1c24; }
+}
+
+/* ===== MOBILE — ảnh ban ngày thay ảnh đèn LED; bảng màu lạnh cho khung n2 ===== */
+.n2-led-m { display: none !important; }
+@media (max-width: 860px) {
+  .n2-led-d { display: none !important; }
+  .n2-led-m { display: block !important; object-fit: cover; }
+  body .n2 {
+    --n2-bg: #0e151d;
+    --n2-bg2: #141d27;
+    --n2-line: rgba(205, 177, 118, 0.3);
+    --n2-line-strong: rgba(205, 177, 118, 0.55);
+    --n2-gold: #cdb176;
+    --n2-gold-hi: #e6d2a2;
+    --n2-ivory: #eef3f8;
+    --n2-mute: #a8b5c3;
+  }
+  body .n2 .n2-banner { background: #dfe6ec; border-bottom-color: rgba(30,48,66,.3); }
+  body .n2 .n2-banner::after { background: linear-gradient(180deg, rgba(232,238,244,.8) 0%, rgba(232,238,244,.45) 70%, rgba(232,238,244,.2) 100%) !important; }
+  body .n2 .n2-banner .n2-banner-img { filter: none !important; }
+  body .n2 .n2-banner .n2-eyebrow, body .n2 .n2-banner-note, body .n2 .n2-banner [class*="crumb"], body .n2 .n2-banner p { color: #2f4358; }
+  body .n2 .n2-banner .n2-title, body .n2 .n2-banner h1 { color: #14222f; text-shadow: none; }
+  body .n2 .n2-banner .n2-rule { background: linear-gradient(90deg, #8a6f3a, rgba(138,111,58,.15)); }
+  .n2-res-quote--m { color: #14222f; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+  .n2-pill, .n2-top .n2-pill { background: rgba(14, 22, 31, .92); border-color: #cdb176; }
+}
+
+@media (max-width: 860px) {
+  body .n2 .n2-res, body .n2 .n2-menu { background: var(--n2-bg); }
+  body .n2 .n2-res-photo { background: #dfe6ec; }
+  body .n2 .n2-res-quote--m { color: #14222f; }
+}
+@media (max-width: 767px) {
+  body .sora2-subhero-crumb, body .sora2-subhero-eyebrow, body .n2 .sora2-subhero-crumb { color: #2f4358; }
+  body .sora2-subhero-title { color: #14222f; text-shadow: none; }
+  body .sora2-subhero-rule { background: linear-gradient(90deg,#8a6f3a,transparent); }
+}
+@media (max-width: 860px) {
+  body .n2 .n2-crumb, body .n2 .n2-crumb b, body .n2 .n2-crumb i { color: #2f4358; }
+  body .n2 .n2-res-quote--m { color: #14222f; text-shadow: 0 0 0 transparent; }
+  body .n2 .n2-res-photo::after { content: ""; position: absolute; inset: auto 0 0; height: 55%; z-index: 2; pointer-events: none; background: linear-gradient(0deg, rgba(232,238,244,.85), rgba(232,238,244,0)); }
+}
+@media (max-width: 767px) {
+  body .sora2-subhero-crumb, body .sora2-subhero-crumb * { color: #2f4358; }
+}
+@media (max-width: 860px) {
+  body .n2 .n2-dish, body .n2 .n2-card { background: var(--n2-bg2); border-color: rgba(205,177,118,.45); }
+}
+@media (max-width: 860px) {
+  body .n2 .n2-dock { background: rgba(13, 21, 30, .96); border-color: rgba(205,177,118,.5); }
+  body .n2 .n2-mlang { background: rgba(13, 21, 30, .62); }
+  body .n2 .n2-sheet { background: #111b26; }
+}
+@media (max-width: 860px) {
+  body .n2 .n2-kitchen { background: var(--n2-bg2); }
+  body .n2 .n2-film { background: #0a1017; }
+  body .n2 .n2-banner .n2-crumb, body .n2 .sora2-subhero-crumb { font-weight: 700; letter-spacing: .2em; color: #22364b; }
+  body .n2 .n2-btn--red, body .n2 .n2-dock-main { --n2-red: #1f4a6b; }
+}
