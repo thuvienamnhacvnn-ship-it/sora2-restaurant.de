@@ -69,6 +69,8 @@ export function MobileApp({ locale, tel, route, hours }: { locale: Locale; tel: 
   const on = (path: string) => pathname.startsWith(href(path, locale));
   const moreOn = ["/galerie", "/ueber-uns", "/kontakt", "/impressum", "/datenschutz"].some(on);
   const close = () => sheet.current?.close();
+  const waNum = (restaurant.whatsapp ?? restaurant.phones[0]?.e164 ?? "").replace(/\D/g, "");
+  const wa = waNum ? `https://wa.me/${waNum}` : null;
   const left = [
     { path: "/speisekarte", icon: "utensils", label: d.menu },
     { path: "/reservierung", icon: "calendar", label: d.table },
@@ -76,7 +78,11 @@ export function MobileApp({ locale, tel, route, hours }: { locale: Locale; tel: 
   return (
     <>
       <header className={`n2-mtop${isHome ? " is-home" : ""}${solid ? " is-solid" : ""}`}>
-        <span />
+        <span className="n2-msoc">
+          {restaurant.instagram && <a href={`https://www.instagram.com/${restaurant.instagram}`} aria-label="Instagram" target="_blank" rel="noopener noreferrer"><Icon name="instagram" size={18} /></a>}
+          {restaurant.tiktok && <a href={`https://www.tiktok.com/@${restaurant.tiktok}`} aria-label="TikTok" target="_blank" rel="noopener noreferrer"><Icon name="tiktok" size={16} /></a>}
+          {wa && <a href={wa} aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} /></a>}
+        </span>
         {isHome && !solid ? (
           <span />
         ) : (

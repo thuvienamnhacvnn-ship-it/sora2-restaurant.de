@@ -81,3 +81,14 @@ body:not(:has(.n2h)) .petals { opacity: 1; }
   /* điện thoại: khoảng trên tiêu đề chỉ đủ khoảng x2,3 mà không đè menu và màn hình */
   .n2h-logo { left: calc(-14 * var(--u)); bottom: calc(100% + 12 * var(--u)); width: calc(220 * var(--u)); height: calc(220 * var(--u)); transform: none; }
 }
+
+/* cành đào dạng ảnh (iPhone/Safari không đọc WebM alpha): đung đưa bằng CSS */
+.n2h-blossom--img { aspect-ratio: 900 / 453; object-fit: contain; animation: n2-sway 5.5s ease-in-out infinite; will-change: rotate; }
+.n2h-blossom--r.n2h-blossom--img { animation-duration: 6.5s; animation-delay: -2s; }
+@keyframes n2-sway { 0%, 100% { rotate: -1.4deg; } 50% { rotate: 1.6deg; } }
+@media (prefers-reduced-motion: reduce) { .n2h-blossom--img { animation: none; } }
+
+/* điện thoại: màn hình chiếu món to hơn (gần hết bề ngang), có viền khung + ánh sáng ấm */
+@media (max-width: 860px) {
+  .n2h-screen { left: 4.5%; width: 91%; top: calc(100vw * 930 / 852); height: calc(100vw * .53); border: 2px solid #1b120a; border-radius: 2px; box-shadow: 0 0 0 1px rgba(224, 179, 92, .75), 0 10px 26px rgba(0, 0, 0, .6), 0 0 34px rgba(255, 170, 60, .28); }
+}

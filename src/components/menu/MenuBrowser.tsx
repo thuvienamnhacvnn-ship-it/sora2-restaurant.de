@@ -276,8 +276,7 @@ export function MenuBrowser({
           (`role=tablist` > `button[role=tab][aria-selected]` + `tabpanel`);
           chip chế độ ăn = `button[aria-pressed]` (chọn nhiều). */}
       <section className={s.menuHero} data-menu-hero="">
-        <Image src="/chi-nhanh-2/nen-sub-v2.webp" alt="" fill priority sizes="100vw" className={`${s.menuHeroImage} sora2-subhero-img--d`} />
-        <Image src="/chi-nhanh-2/nen-sub-day-v1.webp" alt="" fill priority sizes="100vw" className={`${s.menuHeroImage} sora2-subhero-img--m`} />
+        <Image src="/chi-nhanh-2/nen-sub-v2.webp" alt="" fill priority sizes="100vw" className={s.menuHeroImage} />
         <FallingPetals className="sora-subpage-petals" />
         <div className={s.menuHeroTitle}>
           <p className="sora2-subhero-crumb">{locale === "vi" ? "Chi nhánh 2" : "Filiale 2"} <i aria-hidden="true">/</i> {locale === "vi" ? "Thực đơn" : "Speisekarte"}</p>

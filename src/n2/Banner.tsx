@@ -9,7 +9,7 @@ export function N2Banner({ locale, title, note, children }: { locale: Locale; ti
   return (
     <section className="n2-banner">
       <Image src="/chi-nhanh-2/banner-plate-v5.webp" alt="" fill priority sizes="100vw" className="n2-banner-img n2-banner-img--d" />
-      <Image src="/chi-nhanh-2/banner-plate-mobile-v6.webp" alt="" fill sizes="100vw" className="n2-banner-img n2-banner-img--m" />
+      <Image src="/chi-nhanh-2/banner-plate-mobile-v5.webp" alt="" fill sizes="100vw" className="n2-banner-img n2-banner-img--m" />
       <div className="n2-wrap" style={{ position: "relative" }}>
         <p className="n2-crumb">{t.branch}<i>/</i><b>{title}</b></p>
         <h1 className="n2-title">{title}</h1>

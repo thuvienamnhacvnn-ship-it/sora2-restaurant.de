@@ -8,6 +8,7 @@ import Link from "next/link";
 import { href, type Locale } from "@/lib/i18n";
 import { tx } from "@/n2/text";
 import { SoRaLogo } from "@/components/shell/SoRaLogo";
+import { Blossom } from "./Blossom";
 import { MonitorScreen, type Slide } from "./MonitorScreen";
 
 const NEN = "/chi-nhanh-2/hero-plate-v4.webp";
@@ -31,14 +32,14 @@ export function HomeHero2({ locale }: { locale: Locale }) {
       <div className="n2h-stage">
         <Image src={NEN} alt="" fill priority sizes="100vw" className="n2h-bg" aria-hidden="true" />
         <Image src={NEN} alt="" width={1672} height={941} sizes="100vw" loading="eager" className="n2h-bg2" aria-hidden="true" />
-        <Image src="/chi-nhanh-2/hero-plate-mobile-v6.webp" alt="" width={852} height={1846} sizes="100vw" loading="eager" className="n2h-mob" aria-hidden="true" />
+        <Image src="/chi-nhanh-2/hero-plate-mobile-v4.webp" alt="" width={852} height={1846} sizes="100vw" loading="eager" className="n2h-mob" aria-hidden="true" />
         <Image src="/chi-nhanh-2/chu-sora-restaurant.webp" alt="SoRa Restaurant — Sushi Bar & Vietnamese Cuisine" width={1600} height={336} sizes="24vw" priority className="n2h-sign" />
         <div className="n2h-screen">
           <MonitorScreen slides={SLIDES} label={t.screen} />
         </div>
       </div>
-      <video className="n2h-blossom n2h-blossom--l" src="/chi-nhanh-2/canh-dao-lac.webm" poster="/chi-nhanh-2/canh-dao.png" autoPlay loop muted playsInline preload="auto" aria-hidden="true" tabIndex={-1} />
-      <video className="n2h-blossom n2h-blossom--r" src="/chi-nhanh-2/canh-dao-lac.webm" poster="/chi-nhanh-2/canh-dao.png" autoPlay loop muted playsInline preload="auto" aria-hidden="true" tabIndex={-1} />
+      <Blossom side="l" />
+      <Blossom side="r" />
 
       <div className="n2h-text">
         <span className="n2h-logo"><SoRaLogo size={384} priority /></span>
