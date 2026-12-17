@@ -96,7 +96,7 @@ export function ReservationPage({ locale }: { locale: Locale }) {
   return (
     <section className="n2-res">
       <div className="n2-res-photo">
-        <Image src="/chi-nhanh-2/res-plate-v3.webp" alt="" fill priority sizes="50vw" />
+        <Image src="/anh/quan/trong-quan-07.webp" alt="" fill priority sizes="50vw" />
         <p className="n2-res-quote n2-res-quote--d">{l.d1}<br />{l.d2}</p>
         <p className="n2-res-quote n2-res-quote--m">{l.q1} {l.q2}</p>
       </div>

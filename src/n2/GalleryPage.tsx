@@ -8,6 +8,7 @@ import Image from "next/image";
 import { tm } from "@/lib/i18n";
 import { useState } from "react";
 import { video } from "@/data/gallery";
+import { anhQuan } from "@/data/anh-quan";
 import type { Locale } from "@/lib/i18n";
 import { tx } from "./text";
 import { Lightbox } from "./Lightbox";
@@ -31,26 +32,22 @@ const COL1: Tile[] = [
 ];
 const COL2: Tile[] = [
   T("/dishes/sushi-sashimi-mix.webp", "Sushi und Sashimi", ["food"]),
-  T("/hero/restaurant-lounge.png", "Gastraum mit Laternen", ["restaurant"]),
+  T("/anh/quan/trong-quan-02.webp", "Gastraum mit roter Deckenskulptur und Wandbild", ["restaurant"]),
   T("/mon/33-chuoi-chien-gion.webp", "Chuoi Chien Gion", ["food"]),
 ];
-const COL3_TOP: Tile = T("/chi-nhanh-2/hero-plate-v3.webp", "Rote Deckenskulptur im Eingangsbereich", ["restaurant", "events"]);
+const COL3_TOP: Tile = T("/anh/quan/trong-quan-06.webp", "Gastraum mit Kirschblüten und Holzgeländer", ["restaurant", "events"]);
 const COL4: Tile[] = [
   T("/mon/cn2-29-sora-fly.webp", "SoRa Fly", ["food"]),
   T("/mon/nhom/cocktails.webp", "Cocktails", ["bar"]),
-  T("/chi-nhanh-2/res-plate-v3.webp", "Kirschblüten über dem Eingang", ["events", "restaurant"]),
+  T("/anh/quan/ngoai-ban-ngay-03.webp", "Terrasse mit Kirschblüten und Laternen", ["events", "restaurant"]),
 ];
 /** Ảnh thêm chỉ hiện khi lọc, để mỗi nhãn có đủ ảnh. */
+const MOSAIC_QUAN = ["trong-quan-02", "trong-quan-06", "ngoai-ban-ngay-03"].map((k) => `/anh/quan/${k}.webp`);
+const SPACE: Tile[] = anhQuan.filter((p) => !MOSAIC_QUAN.includes(p.src)).map((p) => T(p.src, p.alt, [p.tag]));
 const EXTRA: Tile[] = [
   T("/mon/30-bo-luc-lac.webp", "Bo Luc Lac", ["food"]),
-  T("/anh/restaurant-05.webp", "Tischreihen im Gastraum", ["restaurant"]),
-  T("/anh/restaurant-07.webp", "Rote Deckenskulptur im Gastraum", ["restaurant", "events"]),
-  T("/anh/restaurant-03.webp", "Bar mit Gläsern und Flaschen", ["bar"]),
   T("/anh/danh-muc/getraenke.webp", "Wein und Karaffe", ["bar"]),
-  T("/anh/restaurant-01.webp", "Gastraum mit Kirschblütendach", ["restaurant", "events"]),
-  T("/anh/restaurant-02.webp", "Blick entlang der Bar", ["bar", "restaurant"]),
-  T("/anh/restaurant-04.webp", "Sushi-Vitrine an der Bar", ["bar"]),
-  T("/anh/restaurant-06.webp", "Sushi-Theke", ["bar"]),
+  ...SPACE,
 ];
 
 const WEIGHTS = { c1: [243, 157, 148], c2: [243, 157, 148], c4: [238, 156, 156] };
@@ -102,12 +99,17 @@ export function GalleryPage({ locale }: { locale: Locale }) {
       {flt === "all" ? (
         <div className="n2b-mosaic">
           <div className="n2b-col n2b-col--1">{COL1.map((x, i) => <Cell locale={locale} onOpen={openAt} key={x.src} tile={x} m={["1","5","x"][i]} grow={WEIGHTS.c1[i]} sizes="(max-width: 860px) 50vw, 20vw" />)}</div>
-          <div className="n2b-col n2b-col--2">{COL2.map((x, i) => <Cell locale={locale} onOpen={openAt} key={x.src} tile={x} m={["2","x","x"][i]} grow={WEIGHTS.c2[i]} sizes="(max-width: 860px) 50vw, 20vw" />)}</div>
+          <div className="n2b-col n2b-col--2">{COL2.map((x, i) => <Cell locale={locale} onOpen={openAt} key={x.src} tile={x} m={["2","8","x"][i]} grow={WEIGHTS.c2[i]} sizes="(max-width: 860px) 50vw, 20vw" />)}</div>
           <div className="n2b-col n2b-col--3">
             <Cell locale={locale} onOpen={openAt} tile={COL3_TOP} m="3" grow={272} sizes="(max-width: 860px) 100vw, 40vw" />
             {videoCell}
           </div>
-          <div className="n2b-col n2b-col--4">{COL4.map((x, i) => <Cell locale={locale} onOpen={openAt} key={x.src} tile={x} m={["4","6","x"][i]} grow={WEIGHTS.c4[i]} sizes="(max-width: 860px) 50vw, 20vw" />)}</div>
+          <div className="n2b-col n2b-col--4">{COL4.map((x, i) => <Cell locale={locale} onOpen={openAt} key={x.src} tile={x} m={["4","6","9"][i]} grow={WEIGHTS.c4[i]} sizes="(max-width: 860px) 50vw, 20vw" />)}</div>
+        </div>
+      ) : null}
+      {flt === "all" ? (
+        <div className="n2b-grid n2b-grid--space">
+          {SPACE.map((x) => <Cell locale={locale} onOpen={openAt} key={x.src} tile={x} sizes="(max-width: 860px) 50vw, 25vw" />)}
         </div>
       ) : (
         <div className="n2b-grid">

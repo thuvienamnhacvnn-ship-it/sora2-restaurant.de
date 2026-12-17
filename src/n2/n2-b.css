@@ -30,9 +30,9 @@
   .n2b-tile[data-m="x"] { display: none; }
   .n2b-tile[data-m="1"] { order: 1; } .n2b-tile[data-m="2"] { order: 2; } .n2b-tile[data-m="3"] { order: 3; }
   .n2b-tile[data-m="4"] { order: 4; } .n2b-tile[data-m="5"] { order: 5; aspect-ratio: 1.65 / 1; } .n2b-tile[data-m="6"] { order: 6; aspect-ratio: 1.65 / 1; }
+  .n2b-tile[data-m="8"] { order: 8; } .n2b-tile[data-m="9"] { order: 9; }
   .n2b-tile[data-m="7"] { order: 7; grid-column: span 2; aspect-ratio: 2.36 / 1; }
   .n2b-grid { grid-template-columns: 1fr 1fr; gap: 7px; width: calc(100% - 20px); }
-  .n2b-col--3 .n2b-tile:not(.n2b-video) img { object-position: 20% 40%; transform: scale(1.55); transform-origin: 18% 50%; }
   .n2b-play { width: 44px; height: 44px; min-width: 0; min-height: 0; border-width: 2px; }
   .n2b-play i { margin-left: 3px; border-left-width: 12px; border-top-width: 8px; border-bottom-width: 8px; }
 }
@@ -147,3 +147,10 @@
   .n2b-social { margin: 16px 0 0; padding: 0 4px; gap: 26px; }
   .n2b-social svg { width: 24px; min-width: 0; }
 }
+
+/* Ảnh không gian quán dưới mosaic "Alle": 24 tấm dọc, chia hết cho 4 và 2 cột. */
+.n2b-grid--space { margin-top: .6vw; }
+.n2b-grid.n2b-grid--space .n2b-tile { aspect-ratio: 4 / 5; }
+@media (max-width: 860px) { .n2b-grid--space { margin-top: 7px; } }
+
+@media (min-width: 861px) { .n2b-strip > img { object-position: 50% 30% !important; } }

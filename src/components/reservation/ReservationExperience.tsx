@@ -78,7 +78,7 @@ export function ReservationForm({locale,s}:{locale:Locale;s:ReservationStrings})
       </div>
     </form>
     <aside className={styles.summary} data-tom-tat>
-      <div className={styles.summaryPhoto}><Image src="/anh/restaurant-05.webp" alt="Gastraum im SoRa Restaurant" fill sizes="(max-width:1199px) 90vw, 360px"/></div>
+      <div className={styles.summaryPhoto}><Image src="/anh/quan/trong-quan-09.webp" alt="Gastraum im SoRa Restaurant" fill sizes="(max-width:1199px) 90vw, 360px"/></div>
       <div className={styles.summaryBody}><span className={styles.eyebrow}>DEIN BESUCH BEI SORA</span><h2>{s.summary}</h2><dl>{summary.map(([name,value])=><div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}{notes.trim()&&<div><dt>{s.labels.notes}</dt><dd>{notes.trim()}</dd></div>}</dl>
         <KhungThongBao icon="phone" className={styles.noteSummary}><p>{locale==="vi"?"Gọi điện để xác nhận đặt bàn. Lựa chọn ở đây chưa giữ bàn.":"Telefonisch reservieren. Deine Auswahl ist noch keine bestätigte Buchung."}</p></KhungThongBao>
         <ul className={styles.phones}>{restaurant.phones.map((p,i)=><li key={p.e164}><a href={telHref(p)} className={i===0?styles.primaryPhone:styles.secondaryPhone}><Icon name="phone" size={18}/><span><strong>{p.number}</strong><small>{phoneLabel(p,locale)}</small></span><Icon name="arrow-right" size={17}/></a></li>)}</ul>
