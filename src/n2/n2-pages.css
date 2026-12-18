@@ -154,3 +154,9 @@
   .n2-rhint { margin-top: 14px; gap: 14px; font-size: 12px; }
   .n2-rhint svg { color: #e9bf6a; width: 20px; height: 20px; }
 }
+
+/* 3D-Rundgang: không banner, chỉ cành hoa đào phía trên khung tour. */
+.n2-tour { position: relative; padding: clamp(72px, 6vw, 96px) 0 0; overflow: hidden; }
+.n2-tour-body { position: relative; z-index: 1; }
+.n2-tour-frame { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: calc(100dvh - 72px); height: auto; border: 0; background: #1a110e; }
+.n2-tour-open { margin-top: 14px; text-align: center; }

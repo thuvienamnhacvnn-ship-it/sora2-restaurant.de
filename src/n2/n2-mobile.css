@@ -172,3 +172,12 @@
   .n2-msoc a { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: rgba(12, 8, 5, .5); border: 1px solid rgba(224, 179, 92, .55); color: #f1e6d0; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); -webkit-tap-highlight-color: transparent; }
   .n2-msoc a:active { background: #e0b35c; color: #1a1006; }
 }
+
+/* Tour 3D: trên điện thoại khung vừa trong vùng nhìn thấy, nút của tour nằm trên thanh app đáy. */
+@media (max-width: 860px) {
+  .n2-tour-frame { height: calc(100dvh - 64px - env(safe-area-inset-bottom, 0px) - 16px) !important; min-height: 420px; scroll-margin-top: 8px; }
+  .n2-tour { padding-top: 0; }
+  .n2-tour-frame { height: calc(100dvh - 64px - env(safe-area-inset-bottom, 0px)) !important; }
+  .n2-tour .n2h-blossom--r { display: none !important; }
+  .n2-tour .n2h-blossom--l { width: 42vw !important; left: -2vw !important; top: 0 !important; }
+}

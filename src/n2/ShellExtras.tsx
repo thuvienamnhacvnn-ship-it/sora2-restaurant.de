@@ -21,9 +21,9 @@ const L = {
 } as const;
 
 const D = {
-  de: { menu: "Menü", table: "Tisch", order: "Bestellen", events: "Events", more: "Mehr", cart: "Warenkorb öffnen", nav: "App-Navigation", close: "Schließen", call: "Anrufen", route: "Route", home: "Startseite", gallery: "Galerie", about: "Über uns", contact: "Kontakt", lang: "Sprache", imprint: "Impressum", privacy: "Datenschutz" },
-  en: { menu: "Menu", table: "Book", order: "Order", events: "Events", more: "More", cart: "Open basket", nav: "App navigation", close: "Close", call: "Call us", route: "Directions", home: "Home", gallery: "Gallery", about: "About us", contact: "Contact", lang: "Language", imprint: "Legal notice", privacy: "Privacy" },
-  vi: { menu: "Thực đơn", table: "Đặt bàn", order: "Đặt món", events: "Sự kiện", more: "Thêm", cart: "Mở giỏ hàng", nav: "Điều hướng", close: "Đóng", call: "Gọi ngay", route: "Chỉ đường", home: "Trang chủ", gallery: "Thư viện", about: "Về chúng tôi", contact: "Liên hệ", lang: "Ngôn ngữ", imprint: "Impressum", privacy: "Datenschutz" },
+  de: { menu: "Menü", table: "Tisch", order: "Bestellen", events: "Events", more: "Mehr", cart: "Warenkorb öffnen", nav: "App-Navigation", close: "Schließen", call: "Anrufen", route: "Route", home: "Startseite", tour: "3D-Rundgang", gallery: "Galerie", about: "Über uns", contact: "Kontakt", lang: "Sprache", imprint: "Impressum", privacy: "Datenschutz" },
+  en: { menu: "Menu", table: "Book", order: "Order", events: "Events", more: "More", cart: "Open basket", nav: "App navigation", close: "Close", call: "Call us", route: "Directions", home: "Home", tour: "3D tour", gallery: "Gallery", about: "About us", contact: "Contact", lang: "Language", imprint: "Legal notice", privacy: "Privacy" },
+  vi: { menu: "Thực đơn", table: "Đặt bàn", order: "Đặt món", events: "Sự kiện", more: "Thêm", cart: "Mở giỏ hàng", nav: "Điều hướng", close: "Đóng", call: "Gọi ngay", route: "Chỉ đường", home: "Trang chủ", tour: "Tour 3D", gallery: "Thư viện", about: "Về chúng tôi", contact: "Liên hệ", lang: "Ngôn ngữ", imprint: "Impressum", privacy: "Datenschutz" },
 } as const;
 
 const toMin = (t: string) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
@@ -136,6 +136,7 @@ export function MobileApp({ locale, tel, route, hours }: { locale: Locale; tel: 
           <div className="n2-sheet-grid">
             <Link href={href("/", locale)} onClick={close}><Icon name="home" size={22} />{d.home}</Link>
             <Link href={href("/ueber-uns/angebote", locale)} onClick={close}><Icon name="gift" size={22} />{d.events}</Link>
+            <Link href={href("/rundgang", locale)} onClick={close}><Icon name="map-pin" size={22} />{d.tour}</Link>
             <Link href={href("/galerie", locale)} onClick={close}><Icon name="images" size={22} />{d.gallery}</Link>
             <Link href={href("/ueber-uns", locale)} onClick={close}><Icon name="users" size={22} />{d.about}</Link>
             <Link href={href("/kontakt", locale)} onClick={close}><Icon name="mail" size={22} />{d.contact}</Link>

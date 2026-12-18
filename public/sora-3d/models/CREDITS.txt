@@ -1,0 +1,2 @@
+Models: Poly Haven (polyhaven.com), CC0 - fish_knife, street_lamp_01, ceramic_vase_02, fire_hydrant, metal_trash_can.
+GLTFLoader/BufferGeometryUtils: three.js r170 (MIT).
