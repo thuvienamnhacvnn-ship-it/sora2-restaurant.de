@@ -1,7 +1,6 @@
 import * as T from './three.js'
 import {RoundedBoxGeometry as Round} from './RoundedBoxGeometry.js'
 import {GLTFLoader} from './lib/GLTFLoader.js'
-import * as SU from './lib/SkeletonUtils.js'
 const $=s=>document.querySelector(s),pi=Math.PI,H=pi/2,V=T.Vector3,rand=()=>T.MathUtils.seededRandom()
 T.MathUtils.seededRandom(157)
 const params=new URLSearchParams(location.search)
@@ -38,8 +37,8 @@ const c=r.domElement,scene=new T.Scene(),cam=new T.PerspectiveCamera(67,1,.025,9
 document.body.prepend(c);cam.rotation.order='YXZ'
 scene.background=new T.Color(0xdbe6ee)
 const photos=await Promise.all(Array.from({length:15},async(_,i)=>{let a=new Image;a.src=i===14?'env/blackforest.webp':(i<10?i:i<13?'v'+[41,47,67][i-10]:'cobble')+'.webp';await a.decode();return a}))
-const M={},PEOPLE={}
-try{const gl=new GLTFLoader;await Promise.all(['fish_knife','street_lamp_01','ceramic_vase_02','fire_hydrant','metal_trash_can'].map(async n=>{try{M[n]=(await gl.loadAsync('models/'+n+'/'+n+'_1k.gltf')).scene}catch(e){}}).concat(['fir_sapling','pine_sapling_small','island_tree_02','brass_candleholders','planter_box_01'].map(async n=>{try{M[n]=(await gl.loadAsync('models/'+n+'/'+n+'.glb')).scene}catch(e){}})).concat([(async()=>{try{M.painted_wooden_bench=(await gl.loadAsync('models/painted_wooden_bench/painted_wooden_bench_1k.gltf')).scene}catch(e){}})(),(async()=>{try{PEOPLE.woman=await gl.loadAsync('models/people/Michelle.glb')}catch(e){}})(),(async()=>{try{PEOPLE.man=await gl.loadAsync('models/people/CesiumMan.glb')}catch(e){}})()]))}catch(e){}
+const M={}
+try{const gl=new GLTFLoader;await Promise.all(['fish_knife','street_lamp_01','ceramic_vase_02','fire_hydrant','metal_trash_can','painted_wooden_bench','fir_sapling','pine_sapling_small','island_tree_02'].map(async n=>{try{M[n]=(await gl.loadAsync('models/'+n+'/'+n+'.glb')).scene}catch(e){}}))}catch(e){}
 function texture(i,x,y,w,h,u=1,v=1){let a=document.createElement('canvas');a.width=w;a.height=h;a.getContext('2d').drawImage(photos[i],x,y,w,h,0,0,w,h);let t=new T.CanvasTexture(a);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.MirroredRepeatWrapping;t.repeat.set(u,v);t.anisotropy=4;return t}
 const mat=(color,roughness=.55,metalness=0,map=null)=>new T.MeshStandardMaterial({color,roughness,metalness,map}), lit=(color,map=null)=>new T.MeshBasicMaterial({color,map,side:T.DoubleSide}),tex=(...a)=>lit(0xffffff,texture(...a))
 let env=texture(8,0,350,1585,1300);env.mapping=T.EquirectangularReflectionMapping;scene.environment=env;scene.environmentIntensity=.43
@@ -607,21 +606,6 @@ if(M.island_tree_02){for(const x of [-12,12])prop('island_tree_02',x,.6,15,5.6,x
 building(27,15,-H,14,10,0xf2ead8,{shutter:'#5a3b2c',balcony:1,frame:'#f4f0e8',ground:'#efe8da'});building(27,29,-H,14,9,0xf4eee2,{shutter:'#5a3b2c',frame:'#f4f0e8'})
 building(0,56,pi,60,13,0xf0eee8,{frame:'#8e949a'})
 for(const [x,z,r] of [[-6,10.5,pi],[6.5,10.5,pi],[-3,19,0],[3,19,0],[-14,10,pi],[14,12,pi]])prop('painted_wooden_bench',x,0,z,.85,r)
-const walkers=[]
-if(PEOPLE.man){const src=PEOPLE.man
- for(const [ax,az,bx,bz,sp,sc] of []){
-  const g=SU.clone(src.scene),w=new T.Group,inner=new T.Group
-  inner.add(g);w.add(inner);scene.add(w);const mx=new T.AnimationMixer(g);mx.clipAction(src.animations[0]).play();mx.update(.3);w.updateMatrixWorld(true)
-  const b=new T.Box3().setFromObject(w,true);w.scale.setScalar(1.74*sc/(b.max.y-b.min.y));inner.position.y=-b.min.y;mx.update(Math.random()*2)
-  walkers.push({w,mx,ax,az,bx,bz,sp,t:Math.random(),dir:1,len:Math.hypot(bx-ax,bz-az),inner})}}
-if(PEOPLE.woman){const src=PEOPLE.woman
- for(const [x,z,ry,tm,sc] of []){
-  const g=SU.clone(src.scene),w=new T.Group,inner=new T.Group
-  inner.add(g);w.add(inner);scene.add(w);const mx=new T.AnimationMixer(g);mx.clipAction(src.animations[0]).play();mx.setTime(tm);w.updateMatrixWorld(true)
-  const b=new T.Box3().setFromObject(w,true);w.scale.setScalar(1.68*sc/(b.max.y-b.min.y));inner.position.y=-b.min.y
-  w.position.set(x,0,z);w.rotation.y=ry}}
-function stepWalkers(dt){for(const q of walkers){q.mx.update(dt*q.sp*.9);q.t+=q.dir*dt*q.sp*.9/q.len;if(q.t>1){q.t=1;q.dir=-1}if(q.t<0){q.t=0;q.dir=1}
- const x=q.ax+(q.bx-q.ax)*q.t,z=q.az+(q.bz-q.az)*q.t;q.w.position.set(x,0,z);q.w.rotation.y=Math.atan2(q.bx-q.ax,q.bz-q.az)*(q.dir>0?1:-1)+(q.dir>0?0:pi)}}
 for(const [n,x,z,h,r] of [['fir_sapling',-17,12.5,4.6,0],['fir_sapling',17.5,12,5,1],['pine_sapling_small',-21,17,5.2,2],['pine_sapling_small',21,18,4.8,3],['fir_sapling',-26,11,5.4,4],['fir_sapling',26,12,5,5],['pine_sapling_small',-8,22,4.5,6],['pine_sapling_small',9,23,4.7,7]])prop(n,x,0,z,h,r)
 for(let [g,m,p,list] of batches.values()){let a=new T.InstancedMesh(g,m,list.length);list.forEach((v,i)=>{v.updateMatrix();a.setMatrixAt(i,v.matrix)});p.add(a)}
 batches.clear()
@@ -1015,7 +999,6 @@ c.onwheel=e=>{if(window===window.parent||document.fullscreenElement){e.preventDe
 let last=0
 function frame(t){let dt=Math.min(.13,(t-last)/1000)*1.85;last=t
 if(flight)stepFlight(t)
-if(typeof stepWalkers==='function')stepWalkers(dt)
 if(!blocked()&&(keys.ArrowLeft||keys.ArrowRight)){stopWalk();yaw+=dt*((keys.ArrowLeft||0)-(keys.ArrowRight||0));dirty=true}
 let a=(keys.KeyW||keys.ArrowUp||0)-(keys.KeyS||keys.ArrowDown||0),b=(keys.KeyD||keys.ArrowRight||0)-(keys.KeyA||keys.ArrowLeft||0)
 if((a||b)&&!blocked())move(dt*a,dt*b)

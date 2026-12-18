@@ -1,2 +1,4 @@
-Models: Poly Haven (polyhaven.com), CC0 - fish_knife, street_lamp_01, ceramic_vase_02, fire_hydrant, metal_trash_can.
+Models: Poly Haven (polyhaven.com), CC0 - fish_knife, street_lamp_01, ceramic_vase_02, fire_hydrant, metal_trash_can, painted_wooden_bench, fir_sapling, pine_sapling_small, island_tree_02.
+Panorama (env/blackforest.webp): Poly Haven "Kloetzle Blei", CC0.
 GLTFLoader/BufferGeometryUtils: three.js r170 (MIT).
+Models were resized/compressed (textures to 512 px, simplified meshes) for web.
