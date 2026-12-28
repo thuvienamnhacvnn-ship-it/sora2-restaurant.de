@@ -49,6 +49,7 @@ export function ContactPage({ locale, mapImage }: { locale: Locale; mapImage: st
   const [sent, setSent] = useState(false);
   const a = restaurant.address;
   const social = [
+    { name: "Facebook", icon: "facebook", url: restaurant.facebook },
     { name: "Instagram", icon: "instagram", url: restaurant.instagram ? `https://www.instagram.com/${restaurant.instagram}` : null },
     { name: "TikTok", icon: "tiktok", url: restaurant.tiktok ? `https://www.tiktok.com/@${restaurant.tiktok}` : null },
     { name: "WhatsApp", icon: "whatsapp", url: restaurant.whatsapp ? `https://wa.me/${restaurant.whatsapp.replace(/\D/g, "")}` : null },

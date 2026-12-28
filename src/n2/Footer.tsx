@@ -34,6 +34,7 @@ export function N2Footer({ locale }: { locale: Locale }) {
           <p className="n2f-name">SoRa <span>{t.branch}</span></p>
           <p className="n2f-tag">Japanese &amp; Vietnamese Cuisine</p>
           <div className="n2f-soc" aria-label={t.follow}>
+            {restaurant.facebook ? <a href={restaurant.facebook} aria-label="Facebook" target="_blank" rel="noopener noreferrer"><Icon name="facebook" size={20} /></a> : <span aria-label="Facebook" aria-disabled="true"><Icon name="facebook" size={20} /></span>}
             {restaurant.instagram && <a href={`https://www.instagram.com/${restaurant.instagram}`} aria-label="Instagram" target="_blank" rel="noopener noreferrer"><Icon name="instagram" size={20} /></a>}
             {restaurant.tiktok && <a href={`https://www.tiktok.com/@${restaurant.tiktok}`} aria-label="TikTok" target="_blank" rel="noopener noreferrer"><Icon name="tiktok" size={18} /></a>}
             {waNum && <a href={`https://wa.me/${waNum}`} aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={20} /></a>}

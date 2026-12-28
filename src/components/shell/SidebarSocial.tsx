@@ -3,6 +3,7 @@ import { Icon } from "@/components/ui/Icon";
 
 export function SidebarSocial() {
   const links = [
+    { name: "Facebook", url: restaurant.facebook, icon: "facebook" },
     { name: "Instagram", url: restaurant.instagram ? `https://www.instagram.com/${restaurant.instagram}` : null, icon: "instagram" },
     { name: "WhatsApp", url: restaurant.whatsapp ? `https://wa.me/${restaurant.whatsapp.replace(/\D/g, "")}` : null, icon: "whatsapp" },
     { name: "TikTok", url: restaurant.tiktok ? `https://www.tiktok.com/@${restaurant.tiktok}` : null, icon: "tiktok" },

@@ -79,6 +79,7 @@ export function MobileApp({ locale, tel, route, hours }: { locale: Locale; tel: 
     <>
       <header className={`n2-mtop${isHome ? " is-home" : ""}${solid ? " is-solid" : ""}`}>
         <span className="n2-msoc">
+          {restaurant.facebook ? <a href={restaurant.facebook} aria-label="Facebook" target="_blank" rel="noopener noreferrer"><Icon name="facebook" size={18} /></a> : <span aria-label="Facebook" aria-disabled="true"><Icon name="facebook" size={18} /></span>}
           {restaurant.instagram && <a href={`https://www.instagram.com/${restaurant.instagram}`} aria-label="Instagram" target="_blank" rel="noopener noreferrer"><Icon name="instagram" size={18} /></a>}
           {restaurant.tiktok && <a href={`https://www.tiktok.com/@${restaurant.tiktok}`} aria-label="TikTok" target="_blank" rel="noopener noreferrer"><Icon name="tiktok" size={16} /></a>}
           {wa && <a href={wa} aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} /></a>}
@@ -153,6 +154,7 @@ export function MobileApp({ locale, tel, route, hours }: { locale: Locale; tel: 
           </div>
           <div className="n2-sheet-foot">
             <span className="n2-sheet-soc">
+              {restaurant.facebook ? <a href={restaurant.facebook} aria-label="Facebook" target="_blank" rel="noopener noreferrer"><Icon name="facebook" size={22} /></a> : <span aria-label="Facebook" aria-disabled="true"><Icon name="facebook" size={22} /></span>}
               {restaurant.instagram && <a href={`https://www.instagram.com/${restaurant.instagram}`} aria-label="Instagram" target="_blank" rel="noopener noreferrer"><Icon name="instagram" size={22} /></a>}
               {restaurant.tiktok && <a href={`https://www.tiktok.com/@${restaurant.tiktok}`} aria-label="TikTok" target="_blank" rel="noopener noreferrer"><Icon name="tiktok" size={20} /></a>}
             </span>

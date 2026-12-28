@@ -11,12 +11,8 @@
     "_daXacMinh": true
   },
   "phones": [
-    {
-      "label": "Hotline",
-      "number": "01627 / 279999",
-      "e164": "+491627279999",
-      "_daXacMinh": true
-    }
+    { "label": "Mobil", "number": "+49 162 7279999", "e164": "+491627279999", "_daXacMinh": true },
+    { "label": "Festnetz", "number": "+49 7751 9187866", "e164": "+4977519187866", "_daXacMinh": true }
   ],
   "openingHours": {
     "text": {
@@ -42,7 +38,7 @@
     "_ghiChu": "Thực đơn in KHÔNG nói tới ngày nghỉ hay giờ nghỉ trưa. Đừng tự thêm."
   },
   "email": null,
-  "whatsapp": null,
+  "whatsapp": "491627279999",
   "instagram": "sorarestaurant.de",
   "tiktok": "sora2restaurant",
   "facebook": "https://www.facebook.com/profile.php?id=61598295954050",

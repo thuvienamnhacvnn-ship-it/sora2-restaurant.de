@@ -351,7 +351,7 @@
 .n2f-name span { font-family: var(--n2-sans); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--n2-gold); margin-left: 8px; }
 .n2f-tag { margin: 0; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--n2-mute); }
 .n2f-soc { display: flex; gap: 12px; margin-top: 12px; }
-.n2f-soc a { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(216,173,88,.5); color: #e0b35c; transition: background .2s, color .2s; }
+.n2f-soc a, .n2f-soc span { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(216,173,88,.5); color: #e0b35c; transition: background .2s, color .2s; }
 .n2f-soc a:hover, .n2f-soc a:active { background: #e0b35c; color: #1a1006; }
 .n2f-cta { grid-area: cta; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 22px 0; border-block: 1px solid var(--n2-line); }
 .n2f-cta a { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 14px; border: 1px solid #8a6a30; border-radius: 4px; background: rgba(10,7,4,.55); color: #f1e6d0; font-size: 14px; font-weight: 600; letter-spacing: .03em; }
@@ -436,7 +436,7 @@
   .n2f-find .n2f-map-img { grid-row: 1 / span 2; aspect-ratio: 4 / 3; }
 }
 @media (max-width: 860px) {
-  .n2-msoc a { position: relative; width: 40px; height: 40px; }
+  .n2-msoc a, .n2-msoc span[aria-disabled] { position: relative; width: 40px; height: 40px; }
   .n2-msoc a::after { content: ""; position: absolute; inset: -4px; }
   .n2m-dots button { position: relative; }
   .n2m-dots button::after { content: ""; position: absolute; inset: -17px -9px; }
@@ -450,7 +450,7 @@
 .n2b-social a, .n2b-social span { min-width: 44px; min-height: 44px; }
 @media (max-width: 860px) {
   .n2-msoc { gap: 4px; }
-  .n2-msoc a { width: 42px; height: 42px; }
+  .n2-msoc a, .n2-msoc span[aria-disabled] { width: 42px; height: 42px; }
   .n2-msoc a::after { inset: -2px; }
   .n2m-dots { bottom: 0; gap: 0; }
   .n2m-dots button { width: 44px; height: 44px; border: 0; background: none !important; }
@@ -461,7 +461,7 @@
 
 /* vòng 3: tăng độ ưu tiên để thắng n2-mobile.css / n2-hero.css */
 @media (max-width: 860px) {
-  body .n2 .n2-msoc a { position: relative; width: 42px; height: 42px; }
+  body .n2 .n2-msoc a, body .n2 .n2-msoc span[aria-disabled] { position: relative; width: 42px; height: 42px; }
   body .n2 .n2-msoc a::after { content: ""; position: absolute; inset: -2px; }
   body .n2 .n2m-dots button { position: relative; width: 44px; height: 44px; min-width: 44px; min-height: 44px; margin: 0 -14px; }
 }
@@ -470,4 +470,23 @@
   body .n2 .n2m-dots button::after { display: none; }
   body .n2 .n2m-dots button::before { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; border: 1.5px solid #f1e6d0; background: transparent; }
   body .n2 .n2m-dots button[aria-selected=true]::before { background: #f6ecd4; }
+}
+
+/* 4 biểu tượng (thêm Facebook): thu gọn biểu tượng và logo để logo giữa không bị ép */
+@media (max-width: 499px) {
+  body .n2 .n2-mbrand img, body .n2 .n2-mtop.is-solid .n2-mbrand img { width: 56px; height: 56px; }
+  body .n2 .n2-msoc { gap: 2px; }
+  body .n2 .n2-msoc a, body .n2 .n2-msoc span[aria-disabled] { width: 32px; height: 32px; }
+  body .n2 .n2-msoc a::after { inset: -6px -1px; }
+}
+@media (max-width: 380px) {
+  body .n2 .n2-msoc a, body .n2 .n2-msoc span[aria-disabled] { width: 30px; height: 30px; }
+  body .n2 .n2-msoc a::after { inset: -7px -1px; }
+}
+/* màn rất hẹp: WhatsApp vẫn có ở chân trang và trang Liên hệ */
+@media (max-width: 359px) {
+  body .n2 .n2-msoc a[aria-label=WhatsApp] { display: none; }
+}
+@media (max-width: 860px) {
+  body .n2 .n2-sheet-foot { flex-wrap: wrap; }
 }
