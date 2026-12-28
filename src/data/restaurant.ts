@@ -20,6 +20,8 @@ export const restaurant = {
   whatsapp: raw.whatsapp as string | null,
   instagram: raw.instagram as string | null,
   tiktok: raw.tiktok as string | null,
+  /** Link đầy đủ tới fanpage. null = icon hiện nhưng chưa bấm được. */
+  facebook: raw.facebook as string | null,
   /*
    * CÔNG TẮC khối bản đồ, không mang địa chỉ. Trước đây chỗ này là
    * `googleMapsUrl` + `googleMapsPlaceUrl`, mỗi trường chứa sẵn một URL có

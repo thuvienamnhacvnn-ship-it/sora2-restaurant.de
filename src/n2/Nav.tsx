@@ -12,14 +12,14 @@ import { restaurant } from "@/data/restaurant";
 import { href, LOCALES, type Locale } from "@/lib/i18n";
 import { NAV_ITEMS, tx } from "./text";
 
-const YOUTUBE =
-  "M21.6 7.2a2.5 2.5 0 0 0-1.75-1.77C18.3 5 12 5 12 5s-6.3 0-7.85.43A2.5 2.5 0 0 0 2.4 7.2C2 8.76 2 12 2 12s0 3.24.4 4.8a2.5 2.5 0 0 0 1.75 1.77C5.7 19 12 19 12 19s6.3 0 7.85-.43a2.5 2.5 0 0 0 1.75-1.77C22 15.24 22 12 22 12s0-3.24-.4-4.8ZM10 15V9l5.2 3-5.2 3Z";
+const FACEBOOK =
+  "M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.25c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12Z";
 
 function Socials() {
   const items = [
     { name: "Instagram", url: restaurant.instagram ? `https://www.instagram.com/${restaurant.instagram}` : null, icon: <Icon name="instagram" size={22} /> },
     { name: "TikTok", url: restaurant.tiktok ? `https://www.tiktok.com/@${restaurant.tiktok}` : null, icon: <Icon name="tiktok" size={20} /> },
-    { name: "YouTube", url: null as string | null, icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={YOUTUBE} /></svg> },
+    { name: "Facebook", url: restaurant.facebook, icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={FACEBOOK} /></svg> },
   ];
   return (
     <div className="n2-pill-social" aria-label="Social Media">
