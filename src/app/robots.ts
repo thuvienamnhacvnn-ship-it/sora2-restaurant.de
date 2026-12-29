@@ -6,7 +6,8 @@ import { SITE_URL } from "@/data/site";
  * Chỉ khi đặt `SITE_PUBLIC=1` mới cho lập chỉ mục — tức lúc nhà hàng đã
  * duyệt nội dung và site đã có tên miền thật.
  */
-const CONG_KHAI = process.env.SITE_PUBLIC === "1";
+/* Bản production trên Vercel là web thật (sora2-restaurant.de) nên luôn mở cho Google. */
+const CONG_KHAI = process.env.SITE_PUBLIC === "1" || process.env.VERCEL_ENV === "production";
 
 export default function robots(): MetadataRoute.Robots {
   if (!CONG_KHAI) {
