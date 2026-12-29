@@ -392,7 +392,7 @@
 .n2f-nav a:hover { color: var(--n2-gold-hi); }
 .n2f-bar { grid-area: bar; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid var(--n2-line); font-size: 12px; color: var(--n2-mute); }
 .n2f-bar p { margin: 0; }
-.n2f-legal { display: flex; gap: 18px; }
+.n2f-legal { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 18px; padding-right: 56px; /* chừa nút lên đầu trang */ }
 .n2f-legal a:hover { color: var(--n2-gold-hi); }
 @media (min-width: 861px) {
   .n2f-in { grid-template-columns: 1fr 1.05fr 1.5fr; grid-template-areas: "brand cta cta" "hours nav find" "bar bar bar"; align-items: start; }
@@ -421,7 +421,7 @@
   .n2f-cta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .n2f-cta a { min-width: 0; padding: 0 8px; font-size: 12.5px; white-space: normal; text-align: center; line-height: 1.15; }
   .n2f-nav > div { gap: 0 20px; }
-  .n2f-bar { padding-right: 52px; padding-left: 52px; }
+  .n2f-bar { padding-right: 52px; padding-left: 52px; } .n2f-legal { padding-right: 0; }
   .n2f-map-act { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .n2f-map-act a, .n2f-map-act button { min-width: 0; padding: 0 6px; text-align: center; line-height: 1.15; }
 }

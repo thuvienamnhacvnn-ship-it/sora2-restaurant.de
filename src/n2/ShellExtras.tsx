@@ -10,6 +10,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/components/cart/CartProvider";
+import { ConsentSettings } from "@/components/consent/Consent";
 import { Icon } from "@/components/ui/Icon";
 import { restaurant } from "@/data/restaurant";
 import { href, type Locale } from "@/lib/i18n";
@@ -161,6 +162,7 @@ export function MobileApp({ locale, tel, route, hours }: { locale: Locale; tel: 
             <span className="n2-sheet-legal">
               <Link href={href("/impressum", locale)} onClick={close}>{d.imprint}</Link>
               <Link href={href("/datenschutz", locale)} onClick={close}>{d.privacy}</Link>
+              <ConsentSettings locale={locale} onOpen={close} />
             </span>
           </div>
           <button type="button" className="n2-sheet-x" onClick={close}>{d.close}</button>

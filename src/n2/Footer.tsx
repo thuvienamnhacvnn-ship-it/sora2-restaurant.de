@@ -1,6 +1,7 @@
 /* Chân trang: thương hiệu + mạng xã hội, nút nhanh, giờ mở cả tuần (hôm nay sáng lên), bản đồ lớn, liên kết, pháp lý. */
 import Image from "next/image";
 import Link from "next/link";
+import { ConsentSettings } from "@/components/consent/Consent";
 import { directionsHref } from "@/components/contact/maps";
 import { staticMapImages } from "@/components/contact/static-map";
 import { Icon } from "@/components/ui/Icon";
@@ -77,6 +78,7 @@ export function N2Footer({ locale }: { locale: Locale }) {
           <p className="n2f-legal">
             <Link href={href("/impressum", locale)}>{t.imprint}</Link>
             <Link href={href("/datenschutz", locale)}>{t.privacy}</Link>
+            <ConsentSettings locale={locale} />
           </p>
         </div>
       </div>
